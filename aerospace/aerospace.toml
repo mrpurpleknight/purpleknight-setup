@@ -14,7 +14,7 @@ after-startup-command = [
     'exec-and-forget borders active_color=0xffc099ff inactive_color=0x00000000 width=5.0',
     'exec-and-forget open -a "Ghostty"',
     'exec-and-forget open -a "kitty"',
-    'exec-and-forget open -a /Users/purpleknight/Applications/Android\ Studio.app'
+    'exec-and-forget open -a /Users/purpleknight/Applications/IntelliJ\ IDEA.app'
 ]
 
 # Normalizations — keep layouts clean
@@ -81,10 +81,15 @@ run = 'move-node-to-workspace T'
 if.app-id = 'net.kovidgoyal.kitty'
 run = 'move-node-to-workspace V'
 
-# Workspace A — Android Studio (Toolbox-managed install)
+# Workspace I — IntelliJ IDEA (Toolbox-managed install)
 [[on-window-detected]]
-if.app-id = 'com.google.android.studio'
-run = 'move-node-to-workspace A'
+if.app-id = 'com.jetbrains.intellij'
+run = 'move-node-to-workspace I'
+
+# Workspace X — Logic Pro (launched on demand via alt-x, not at startup)
+[[on-window-detected]]
+if.app-id = 'com.apple.logic10'
+run = 'move-node-to-workspace X'
 
 # Finder always floats
 [[on-window-detected]]
@@ -103,10 +108,17 @@ if.app-name-regex-substring = '^(?!kitty)'
 if.workspace = 'V'
 run = 'layout floating'
 
-# Non-Android-Studio windows on workspace A float
+# Non-IntelliJ windows on workspace I float
+# (prefix match, so it holds even if Toolbox names the app per edition)
 [[on-window-detected]]
-if.app-name-regex-substring = '^(?!Android Studio)'
-if.workspace = 'A'
+if.app-name-regex-substring = '^(?!IntelliJ)'
+if.workspace = 'I'
+run = 'layout floating'
+
+# Non-Logic-Pro windows on workspace X float
+[[on-window-detected]]
+if.app-name-regex-substring = '^(?!Logic Pro)'
+if.workspace = 'X'
 run = 'layout floating'
 
 # Keybindings
@@ -141,9 +153,11 @@ alt-t = ['workspace T', 'exec-and-forget pgrep -f Ghostty || open -a "Ghostty"']
 # LazyVim workspace (launch if not running)
 alt-v = ['workspace V', 'exec-and-forget pgrep -f kitty || open -a "kitty"']
 
-# Android Studio workspace (launch the Toolbox-managed install if not running)
-alt-a = ['workspace A', 'exec-and-forget pgrep -f "Android Studio.app" || open -a /Users/purpleknight/Applications/Android\ Studio.app']
+# IntelliJ IDEA workspace (launch the Toolbox-managed install if not running)
+alt-i = ['workspace I', 'exec-and-forget pgrep -f "IntelliJ IDEA.app" || open -a /Users/purpleknight/Applications/IntelliJ\ IDEA.app']
 
+# Logic Pro workspace (launch on demand — stays closed until first alt-x press)
+alt-x = ['workspace X', 'exec-and-forget pgrep -f "Logic Pro" || open -a "Logic Pro"']
 
 # Cycle through workspaces
 alt-tab = 'workspace next --wrap-around'
@@ -161,7 +175,8 @@ alt-shift-8 = ['move-node-to-workspace 8', 'flatten-workspace-tree', 'balance-si
 alt-shift-9 = ['move-node-to-workspace 9', 'flatten-workspace-tree', 'balance-sizes']
 alt-shift-t = ['move-node-to-workspace T', 'flatten-workspace-tree', 'balance-sizes']
 alt-shift-v = ['move-node-to-workspace V', 'flatten-workspace-tree', 'balance-sizes']
-alt-shift-a = ['move-node-to-workspace A', 'flatten-workspace-tree', 'balance-sizes']
+alt-shift-i = ['move-node-to-workspace I', 'flatten-workspace-tree', 'balance-sizes']
+alt-shift-x = ['move-node-to-workspace X', 'flatten-workspace-tree', 'balance-sizes']
 
 # Toggle fullscreen
 alt-f = 'fullscreen'

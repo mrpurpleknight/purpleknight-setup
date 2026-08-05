@@ -27,7 +27,8 @@ purpleknight-setup/
 - **Tiles layout by default** — not accordion
 - **Workspace T** is reserved for Ghostty — non-Ghostty windows that open on T are forced to floating layout
 - **Workspace V** is reserved for Kitty running LazyVim
-- **Workspace A** is reserved for Android Studio (Toolbox-managed install at `~/Applications/Android Studio.app`)
+- **Workspace I** is reserved for IntelliJ IDEA (Toolbox-managed install at `~/Applications/IntelliJ IDEA.app`, app-id `com.jetbrains.intellij`) — `I` is the free mnemonic key; `J` for JetBrains was unavailable (bound to vim-style focus-down)
+- **Workspace X** is reserved for Logic Pro (`/Applications/Logic Pro.app`, app-id `com.apple.logic10`) — launched **on demand** via `⌥ X`, deliberately **not** auto-started at login (the DAW is heavy and opened per-session)
 - **JankyBorders** purple active border (`#c099ff` from TokyoNight Moon)
 - **Normalizations enabled** — flatten containers and opposite orientation for nested containers
 - **8px gaps** on all sides

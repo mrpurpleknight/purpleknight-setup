@@ -29,9 +29,10 @@ else
 fi
 
 echo ""
-echo "  NOTE: Android Studio is NOT auto-installed."
-echo "        Install JetBrains Toolbox, then install Android Studio through it."
-echo "        AeroSpace routes it to workspace A via app-id 'com.google.android.studio'."
+echo "  NOTE: IntelliJ IDEA is NOT auto-installed."
+echo "        Install JetBrains Toolbox, then install IntelliJ IDEA through it."
+echo "        AeroSpace routes it to workspace I via app-id 'com.jetbrains.intellij'."
+echo "        Logic Pro (workspace X) is also external and launched on demand via alt-x."
 echo ""
 
 # --- 2. AeroSpace ---
@@ -83,7 +84,7 @@ echo "Manual steps:"
 echo "  1. Grant AeroSpace Accessibility permission (System Settings > Privacy & Security > Accessibility)."
 echo "  2. Disable 'Displays have separate Spaces' (System Settings > Desktop & Dock > Mission Control)."
 echo "     Requires logout to take effect."
-echo "  3. Install JetBrains Toolbox and Android Studio (needed for workspace A)."
+echo "  3. Install JetBrains Toolbox and IntelliJ IDEA (needed for workspace I)."
 echo "  4. Reload your shell:  source ~/.zshrc   (or open a new terminal)"
 echo "  5. Run 'ct' to see the keyboard cheatsheet."
 echo ""

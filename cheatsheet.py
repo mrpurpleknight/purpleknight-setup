@@ -216,8 +216,11 @@ col1 = _build_panel("◧ AeroSpace", [
         ("Neovim (Kitty)",
          join(k("⌥", "accent"), k("V", "accent"), sp("send"), k("⇧"), k("V")),
          True),
-        ("Android Studio",
-         join(k("⌥", "accent"), k("A", "accent"), sp("send"), k("⇧"), k("A")),
+        ("IntelliJ IDEA",
+         join(k("⌥", "accent"), k("I", "accent"), sp("send"), k("⇧"), k("I")),
+         True),
+        ("Logic Pro",
+         join(k("⌥", "accent"), k("X", "accent"), sp("send"), k("⇧"), k("X")),
          True),
     ]),
     ("Layout", [

@@ -1,6 +1,6 @@
 # purpleknight-setup
 
-A reproducible macOS desktop environment built around tiling window management, a modern terminal, a dedicated Neovim/LazyVim IDE workspace, and Android Studio.
+A reproducible macOS desktop environment built around tiling window management, a modern terminal, a dedicated Neovim/LazyVim IDE workspace, and IntelliJ IDEA.
 
 ## Overview
 
@@ -11,7 +11,8 @@ A reproducible macOS desktop environment built around tiling window management, 
 | [Ghostty](https://ghostty.org) | Primary terminal (workspace **T**) | — |
 | [Kitty](https://sw.kovidgoyal.net/kitty/) | Dedicated LazyVim host (workspace **V**) | — |
 | [Neovim](https://neovim.io) / [LazyVim](https://www.lazyvim.org) | Editor running inside Kitty | — |
-| [Android Studio](https://developer.android.com/studio) | Android IDE (workspace **A**) — installed via JetBrains Toolbox | — |
+| [IntelliJ IDEA](https://www.jetbrains.com/idea/) | JVM IDE (workspace **I**) — installed via JetBrains Toolbox | — |
+| [Logic Pro](https://www.apple.com/logic-pro/) | DAW (workspace **X**) — launched on demand, not at startup | — |
 | `cheatsheet.py` | Python `rich` TUI showing all shortcuts — launched via `ct` alias | — |
 
 ## Prerequisites
@@ -73,7 +74,7 @@ The script is idempotent — re-run it safely after edits.
 5. **Configure macOS:**
     - System Settings → Desktop & Dock → Mission Control → disable **"Displays have separate Spaces"** (requires logout).
 
-6. **Install Android Studio** — install [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/), then use it to install Android Studio. AeroSpace routes it to workspace **A** automatically via app-id `com.google.android.studio`.
+6. **Install IntelliJ IDEA** — install [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/), then use it to install IntelliJ IDEA. AeroSpace routes it to workspace **I** automatically via app-id `com.jetbrains.intellij`.
 
 ## Workspace Layout
 
@@ -88,9 +89,10 @@ The script is idempotent — re-run it safely after edits.
 | 7–9 | General-purpose | — |
 | **T** | Terminal (Ghostty) | Ghostty |
 | **V** | Editor (Kitty/LazyVim) | Kitty |
-| **A** | Android Studio | Android Studio |
+| **I** | IntelliJ IDEA | IntelliJ IDEA |
+| **X** | Logic Pro (DAW) | Logic Pro |
 
-Workspaces **T**, **V**, and **A** are protected: any non-owning app that lands on them is forced to floating layout, so Ghostty / Kitty / Android Studio never tile against unrelated windows.
+Workspaces **T**, **V**, **I**, and **X** are protected: any non-owning app that lands on them is forced to floating layout, so Ghostty / Kitty / IntelliJ IDEA / Logic Pro never tile against unrelated windows. Unlike the others, **Logic Pro is not auto-launched at startup** — it stays closed until you first press `⌥ X`.
 
 ## Keybindings
 
@@ -102,8 +104,8 @@ Workspaces **T**, **V**, and **A** are protected: any non-owning app that lands 
 | `⌥ ⇧ H J K L` | Move window left / down / up / right |
 | `⌥ 1–9` | Switch to workspace 1–9 |
 | `⌥ ⇧ 1–9` | Move focused window to workspace 1–9 |
-| `⌥ T` / `⌥ V` / `⌥ A` | Switch to Ghostty / Kitty / Android Studio workspace (launches the app if it's not running) |
-| `⌥ ⇧ T` / `⌥ ⇧ V` / `⌥ ⇧ A` | Move window to T / V / A |
+| `⌥ T` / `⌥ V` / `⌥ I` / `⌥ X` | Switch to Ghostty / Kitty / IntelliJ IDEA / Logic Pro workspace (launches the app if it's not running) |
+| `⌥ ⇧ T` / `⌥ ⇧ V` / `⌥ ⇧ I` / `⌥ ⇧ X` | Move window to T / V / I / X |
 | `⌥ Tab` / `⌥ ⇧ Tab` | Next / previous workspace (wraps) |
 | `⌥ F` | Toggle fullscreen |
 | `⌥ ⇧ F` | Toggle floating ⇄ tiling |
@@ -146,7 +148,7 @@ Covers AeroSpace, Ghostty, LazyVim Navigate & Code, and LazyVim Debug/Test/Tools
 - **JankyBorders** paints a 5px purple border (`#c099ff`, from TokyoNight Moon) around the focused window; inactive windows have no border.
 - **Ghostty** and **Kitty** are both TokyoNight Moon with brighter foreground (`#dce4ff`) for consistency.
 - **Kitty** is configured with `shell nvim` — it boots straight into LazyVim, behaving like a native editor window.
-- **Android Studio** is launched from the Toolbox-managed location at `~/Applications/Android Studio.app`.
+- **IntelliJ IDEA** is launched from the Toolbox-managed location at `~/Applications/IntelliJ IDEA.app`.
 
 ## Uninstall
 
@@ -154,7 +156,7 @@ Covers AeroSpace, Ghostty, LazyVim Navigate & Code, and LazyVim Debug/Test/Tools
 ./uninstall.sh
 ```
 
-Removes AeroSpace, Ghostty, Kitty configs and the `ct` alias. Optionally also uninstalls the brew packages. Neovim config/state is preserved by default (see the script's output for the manual purge command). Android Studio and JetBrains Toolbox are **not** touched.
+Removes AeroSpace, Ghostty, Kitty configs and the `ct` alias. Optionally also uninstalls the brew packages. Neovim config/state is preserved by default (see the script's output for the manual purge command). IntelliJ IDEA and JetBrains Toolbox are **not** touched.
 
 ## Known Limitations
 
