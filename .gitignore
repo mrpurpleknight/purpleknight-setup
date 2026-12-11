@@ -3,3 +3,10 @@
 
 # macOS
 .DS_Store
+
+# Agent of Empires machine-local state — never commit (this repo is public)
+agent-of-empires/config.toml
+agent-of-empires/**/projects.json
+agent-of-empires/**/sessions.json
+agent-of-empires/**/*.bak-*
+agent-of-empires/**/.*.lock

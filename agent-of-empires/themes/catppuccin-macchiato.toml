@@ -1,0 +1,38 @@
+# Catppuccin Macchiato: shared palette, with roles adapted to AoE.
+# Selected rows use Surface 1; Subtext 1 stays readable on that surface.
+# Mauve marks focus; Pink marks unread attention; status colors retain meaning.
+# Sources:
+# - https://catppuccin.com/palette/
+# - https://github.com/catppuccin/catppuccin/blob/main/docs/style-guide.md
+background = "#24273a"
+border = "#363a4f"
+terminal_border = "#c6a0f6"
+selection = "#494d64"
+session_selection = "#494d64"
+title = "#8aadf4"
+text = "#cad3f5"
+dimmed = "#b8c0e0"
+hint = "#b8c0e0"
+running = "#a6da95"
+waiting = "#eed49f"
+fresh_idle = "#8bd5ca"
+idle = "#b8c0e0"
+unread = "#f5bde6"
+error = "#ed8796"
+terminal_active = "#8aadf4"
+group = "#c6a0f6"
+search = "#c6a0f6"
+accent = "#c6a0f6"
+diff_add = "#a6da95"
+diff_delete = "#ed8796"
+diff_modified = "#eed49f"
+diff_header = "#f5a97f"
+# AoE 1.15.0's Help overlay currently colors shortcut keys with `waiting`;
+# keep this intended role as Text instead of breaking warning semantics.
+help_key = "#cad3f5"
+branch = "#8bd5ca"
+sandbox = "#c6a0f6"
+appearance = "dark"
+
+[syntax]
+shiki_theme = "catppuccin-macchiato"

@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -n "${PURPLEKNIGHT_JAVA_HOME:-}" ] && [ -x "$PURPLEKNIGHT_JAVA_HOME/bin/java" ]; then
+    export JAVA_HOME="$PURPLEKNIGHT_JAVA_HOME"
+    export PATH="$JAVA_HOME/bin:$PATH"
+fi
+exec ktlint "$@"

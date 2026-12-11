@@ -1,0 +1,20 @@
+# Terminale per Neovim
+cask "kitty"
+cask "font-jetbrains-mono"
+
+# Editor e strumenti per i linguaggi
+brew "neovim"
+brew "node"
+brew "go"
+brew "php"
+brew "composer"
+brew "openjdk@17"
+brew "python"
+brew "uv"
+brew "basedpyright"
+brew "fd"
+brew "ripgrep"
+brew "fzf"
+brew "lazygit"
+brew "tree-sitter-cli"
+brew "fvm"

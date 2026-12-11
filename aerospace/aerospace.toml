@@ -11,10 +11,9 @@ default-root-container-orientation = 'auto'
 
 # Launch JankyBorders alongside AeroSpace
 after-startup-command = [
-    'exec-and-forget borders active_color=0xffc099ff inactive_color=0x00000000 width=5.0',
+    'exec-and-forget borders active_color=0xffc6a0f6 inactive_color=0x00000000 width=5.0',
     'exec-and-forget open -a "Ghostty"',
-    'exec-and-forget open -a "kitty"',
-    'exec-and-forget open -a /Users/purpleknight/Applications/IntelliJ\ IDEA.app'
+    'exec-and-forget open -a "kitty"'
 ]
 
 # Normalizations — keep layouts clean
@@ -37,6 +36,11 @@ outer.bottom = 8
 outer.top = 8
 outer.right = 8
 
+# Workspace 7 — Godot
+[[on-window-detected]]
+if.app-id = 'org.godotengine.godot'
+run = 'move-node-to-workspace 7'
+
 # Workspace 1 — Browser
 [[on-window-detected]]
 if.app-id = 'com.google.Chrome'
@@ -47,26 +51,27 @@ run = 'move-node-to-workspace 1'
 if.app-id = 'com.hnc.Discord'
 run = 'move-node-to-workspace 2'
 
-# Workspace 3 — Sourcetree
-[[on-window-detected]]
-if.app-id = 'com.torusknot.SourceTreeNotMAS'
-run = 'move-node-to-workspace 3'
-
-# Workspace 4 — Bitwarden
+# Workspace 3 — Bitwarden
 [[on-window-detected]]
 if.app-id = 'com.bitwarden.desktop'
-run = 'move-node-to-workspace 4'
+run = 'move-node-to-workspace 3'
 
-# Workspace 5 — Claude
+# Workspace 4 — Claude + ChatGPT
 [[on-window-detected]]
 if.app-id = 'com.anthropic.claudefordesktop'
-run = 'move-node-to-workspace 5'
+run = 'move-node-to-workspace 4'
 
-# Workspace 6 — Spotify + WhatsApp
+# ChatGPT desktop app (bundle id is com.openai.codex)
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = 'move-node-to-workspace 4'
+
+# Workspace 5 — Spotify
 [[on-window-detected]]
 if.app-id = 'com.spotify.client'
-run = 'move-node-to-workspace 6'
+run = 'move-node-to-workspace 5'
 
+# Workspace 6 — WhatsApp
 [[on-window-detected]]
 if.app-id = 'net.whatsapp.WhatsApp'
 run = 'move-node-to-workspace 6'
@@ -80,11 +85,6 @@ run = 'move-node-to-workspace T'
 [[on-window-detected]]
 if.app-id = 'net.kovidgoyal.kitty'
 run = 'move-node-to-workspace V'
-
-# Workspace I — IntelliJ IDEA (Toolbox-managed install)
-[[on-window-detected]]
-if.app-id = 'com.jetbrains.intellij'
-run = 'move-node-to-workspace I'
 
 # Workspace X — Logic Pro (launched on demand via alt-x, not at startup)
 [[on-window-detected]]
@@ -106,13 +106,6 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-name-regex-substring = '^(?!kitty)'
 if.workspace = 'V'
-run = 'layout floating'
-
-# Non-IntelliJ windows on workspace I float
-# (prefix match, so it holds even if Toolbox names the app per edition)
-[[on-window-detected]]
-if.app-name-regex-substring = '^(?!IntelliJ)'
-if.workspace = 'I'
 run = 'layout floating'
 
 # Non-Logic-Pro windows on workspace X float
@@ -153,9 +146,6 @@ alt-t = ['workspace T', 'exec-and-forget pgrep -f Ghostty || open -a "Ghostty"']
 # LazyVim workspace (launch if not running)
 alt-v = ['workspace V', 'exec-and-forget pgrep -f kitty || open -a "kitty"']
 
-# IntelliJ IDEA workspace (launch the Toolbox-managed install if not running)
-alt-i = ['workspace I', 'exec-and-forget pgrep -f "IntelliJ IDEA.app" || open -a /Users/purpleknight/Applications/IntelliJ\ IDEA.app']
-
 # Logic Pro workspace (launch on demand — stays closed until first alt-x press)
 alt-x = ['workspace X', 'exec-and-forget pgrep -f "Logic Pro" || open -a "Logic Pro"']
 
@@ -175,7 +165,6 @@ alt-shift-8 = ['move-node-to-workspace 8', 'flatten-workspace-tree', 'balance-si
 alt-shift-9 = ['move-node-to-workspace 9', 'flatten-workspace-tree', 'balance-sizes']
 alt-shift-t = ['move-node-to-workspace T', 'flatten-workspace-tree', 'balance-sizes']
 alt-shift-v = ['move-node-to-workspace V', 'flatten-workspace-tree', 'balance-sizes']
-alt-shift-i = ['move-node-to-workspace I', 'flatten-workspace-tree', 'balance-sizes']
 alt-shift-x = ['move-node-to-workspace X', 'flatten-workspace-tree', 'balance-sizes']
 
 # Toggle fullscreen

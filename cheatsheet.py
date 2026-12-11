@@ -14,16 +14,17 @@ from rich.table import Table
 from rich.columns import Columns
 from rich.text import Text
 
-# ── Palette (TokyoNight Moon) ──────────────────────────────────────────────
-PURPLE     = "#c099ff"
-DIM        = "#666666"
-KEY_FG     = "#f7f7f7"
-KEY_BG     = "grey19"
-VIM_FG     = "#82aaff"
-VIM_BG     = "grey11"
+# ── Palette (Catppuccin Macchiato) ────────────────────────────────────────
+PURPLE     = "#c6a0f6"  # Mauve: interactive focus
+DIM        = "#939ab7"  # Overlay2: muted labels and hints
+KEY_FG     = "#cad3f5"  # Text
+KEY_BG     = "#363a4f"  # Surface0
+VIM_FG     = "#8aadf4"  # Blue: navigation
+VIM_BG     = "#1e2030"  # Mantle
 ACCENT_FG  = PURPLE
-ACCENT_BG  = "grey15"
-ACTION_FG  = "#c3c8c2"
+ACCENT_BG  = "#181926"  # Crust
+ACTION_FG  = "#b8c0e0"  # Subtext1
+BORDER     = "#494d64"  # Surface1
 HINT_STYLE = f"italic {DIM}"
 
 
@@ -86,7 +87,7 @@ def _build_panel(title, groups):
 
     return Panel(
         tbl, title=f"[bold {PURPLE}]{title}[/]", title_align="left",
-        border_style="grey30", padding=(0, 1), expand=True,
+        border_style=BORDER, padding=(0, 1), expand=True,
     )
 
 
@@ -161,7 +162,7 @@ def _build_recipes(wide=False):
         ("Jump to prev prompt",
          join(k("⌘"), k("↑"))),
         ("Switch workspace",
-         join(k("⌥"), k("T"), sp("/"), k("⌥"), k("V"), sp("/"), k("⌥"), k("A"))),
+         join(k("⌥"), k("T"), sp("/"), k("⌥"), k("V"), sp("/"), k("⌥"), k("X"))),
     ])
 
     if wide:
@@ -208,16 +209,14 @@ col1 = _build_panel("◧ AeroSpace", [
          join(k("⌥"), k("Tab"), sp(), k("⇧"), k("Tab"))),
         ("Send to workspace",
          join(k("⌥"), k("⇧"), k("1"), sp("…"), k("9"))),
-        ("hint:1 Chrome · 2 Discord · 3 Sourcetree", Text("")),
-        ("hint:4 Bitwarden · 5 Claude · 6 Spotify+WA", Text("")),
+        ("hint:1 Chrome · 2 Discord · 3 Bitwarden", Text("")),
+        ("hint:4 Claude/ChatGPT · 5 Spotify", Text("")),
+        ("hint:6 WhatsApp · 7 Godot", Text("")),
         ("Terminal",
          join(k("⌥", "accent"), k("T", "accent"), sp("send"), k("⇧"), k("T")),
          True),
         ("Neovim (Kitty)",
          join(k("⌥", "accent"), k("V", "accent"), sp("send"), k("⇧"), k("V")),
-         True),
-        ("IntelliJ IDEA",
-         join(k("⌥", "accent"), k("I", "accent"), sp("send"), k("⇧"), k("I")),
          True),
         ("Logic Pro",
          join(k("⌥", "accent"), k("X", "accent"), sp("send"), k("⇧"), k("X")),

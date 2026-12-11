@@ -1,80 +1,75 @@
 # purpleknight-setup
 
-A reproducible macOS desktop environment built around tiling window management, a modern terminal, a dedicated Neovim/LazyVim IDE workspace, and IntelliJ IDEA.
+A reproducible macOS desktop environment built around tiling window management, a modern terminal, a dedicated Neovim/LazyVim IDE workspace, IntelliJ IDEA, and the command-line dev tooling that runs inside them.
 
 ## Overview
 
-| Component | Purpose | Version |
+| Component | Purpose | Version on this Mac |
 |-----------|---------|---------|
-| [AeroSpace](https://github.com/nikitabobko/AeroSpace) | Tiling window manager | 0.20.3-Beta |
-| [JankyBorders](https://github.com/FelixKratz/JankyBorders) | Focused window border highlight (purple `#c099ff`) | 1.8.4 |
-| [Ghostty](https://ghostty.org) | Primary terminal (workspace **T**) | — |
-| [Kitty](https://sw.kovidgoyal.net/kitty/) | Dedicated LazyVim host (workspace **V**) | — |
-| [Neovim](https://neovim.io) / [LazyVim](https://www.lazyvim.org) | Editor running inside Kitty | — |
-| [IntelliJ IDEA](https://www.jetbrains.com/idea/) | JVM IDE (workspace **I**) — installed via JetBrains Toolbox | — |
+| [AeroSpace](https://github.com/nikitabobko/AeroSpace) | Tiling window manager | 0.21.3-Beta |
+| [JankyBorders](https://github.com/FelixKratz/JankyBorders) | Focused window border highlight (Macchiato Mauve `#c6a0f6`) | 1.9.0 |
+| [Ghostty](https://ghostty.org) | Primary terminal (workspace **T**) | 1.4.0 |
+| [Kitty](https://sw.kovidgoyal.net/kitty/) | Dedicated LazyVim host (workspace **V**) | 0.51.1 |
+| [Neovim](https://neovim.io) / [LazyVim](https://www.lazyvim.org) | Catppuccin-themed editor running inside Kitty | Neovim 0.13.0 / LazyVim 16.0.3 |
+| [Codex](https://developers.openai.com/codex/) | Default personal agent with Macchiato syntax | 0.177.1 |
+| [Claude Code](https://code.claude.com/) | Alternative agent with a shared custom Macchiato theme | 2.1.345 |
+| [OpenCode](https://opencode.ai) | Optional agent with the Macchiato theme and the goal plugin | 1.19.6 |
+| [IntelliJ IDEA](https://www.jetbrains.com/idea/) | Optional editor installed through JetBrains Toolbox | — |
 | [Logic Pro](https://www.apple.com/logic-pro/) | DAW (workspace **X**) — launched on demand, not at startup | — |
-| `cheatsheet.py` | Python `rich` TUI showing all shortcuts — launched via `ct` alias | — |
+| [Agent of Empires](https://github.com/agent-of-empires/agent-of-empires) | tmux-backed session manager for AI coding agents (`aoe`) — profile config only | 1.26.0 |
+| `cheatsheet.py` | Keyboard shortcuts displayed by the `ct` command | — |
 
-## Prerequisites
+## Install on a Mac
 
-- macOS 13 (Ventura) or later
-- [Homebrew](https://brew.sh)
-- Python 3 (ships with macOS Command Line Tools)
-
-## Installation
-
-### Automated
+Start on a Mac supported by the Homebrew packages in the [Brewfile](Brewfile). Apple command-line developer tools and an internet connection are required. The installer checks for Homebrew and guides you through installing it when needed.
 
 ```bash
-git clone <repo-url> ~/purpleknight-setup
-cd ~/purpleknight-setup
+git clone https://github.com/mrpurpleknight/purpleknight-setup.git
+cd purpleknight-setup
 ./install.sh
 ```
 
-The script is idempotent — re-run it safely after edits.
+You can clone the repository in a directory of your choice. Run `./install.sh --plan` to preview the changes. Run `./install.sh --yes` to accept the plan without an interactive prompt. Use `./install.sh --help` for the available options.
 
-### Manual
+For an existing Mac where you only want the editor, run `./install.sh --editor-only --plan` to see the dependencies, then `./install.sh --editor-only`. This mode installs Kitty, its font, Neovim and the language tools. The desktop and agent setup have a separate installation path.
 
-1. **Install dependencies:**
+### First use
 
-    ```bash
-    brew install --cask nikitabobko/tap/aerospace
-    brew install FelixKratz/formulae/borders
-    brew install --cask ghostty
-    brew install --cask kitty
-    python3 -m pip install --user rich
-    ```
+1. Open AeroSpace and grant Accessibility access in **System Settings → Privacy & Security → Accessibility**. If you use multiple displays, turn off **Displays have separate Spaces** in **Desktop & Dock → Mission Control** and log out and back in.
+2. Open a new terminal for the personal agent environment. Sign into Codex, Claude Code and any editor integrations you use on this machine.
+3. Press `⌥ V` to open Kitty with Neovim. On first launch, macOS may ask you to confirm with **Open**. Run `ct` in a shell for the shortcut reference.
+4. Open your projects from their new locations. For Agent of Empires, register each project with its real path and default branch, for example `aoe -p purpleknight project add ~/projects/my-app --name my-app --base-branch main`.
+5. In a Flutter project with a `.fvmrc` file, run `fvm install` once from the project directory. This installs the Flutter and Dart version selected by that project for use by the editor.
 
-2. **Deploy configs:**
+The workspace table lists window routing rules. Install the applications you use in those workspaces. For Logic Pro, use the App Store account that owns it. If you use IntelliJ IDEA, install it through JetBrains Toolbox and select the Catppuccin Macchiato theme in the editor.
 
-    ```bash
-    cp aerospace/aerospace.toml ~/.aerospace.toml
+### Reproducing the editor
 
-    mkdir -p ~/.config/ghostty ~/.config/kitty ~/.config/nvim/lua/plugins
-    cp ghostty/config   ~/.config/ghostty/config
-    cp kitty/kitty.conf ~/.config/kitty/kitty.conf
+[Kitty](kitty/kitty.conf) starts Neovim directly. The installer writes the Homebrew path for the current machine into Kitty's configuration so it can find Neovim and its tools when launched from the Dock.
 
-    cp    nvim/init.lua      ~/.config/nvim/init.lua
-    cp    nvim/.neoconf.json ~/.config/nvim/.neoconf.json
-    cp    nvim/stylua.toml   ~/.config/nvim/stylua.toml
-    cp -R nvim/lua/          ~/.config/nvim/lua/
-    # Fresh install only:
-    cp nvim/lazy-lock.json ~/.config/nvim/lazy-lock.json
-    cp nvim/lazyvim.json   ~/.config/nvim/lazyvim.json
-    ```
+- [lazy-lock.json](nvim/lazy-lock.json) records the Git revision of each Neovim plugin.
+- [editor-tools.json](nvim/editor-tools.json) lists the versions of Mason's language tools and the syntax parsers to install. The pinned Tree-sitter plugin supplies the parser revisions.
+- [Brewfile.editor](Brewfile.editor) lists the editor and its system tools. The complete [Brewfile](Brewfile) includes that list and adds the desktop and agents. Homebrew resolves versions available for the machine. The overview lists versions observed on the original Mac.
+- To use a different main directory for Neovim's project picker, set `NVIM_PROJECTS_DIR` in the environment where you launch Kitty. The default project roots are in [projects.lua](nvim/lua/plugins/projects.lua).
 
-3. **Add the cheatsheet alias** to `~/.zshrc`:
+To change the setup, edit the corresponding manifest in this checkout. For an editor plugin, update its specification under `nvim/lua/plugins/` and save the tested plugin revision in `nvim/lazy-lock.json`. Record language-tool versions in `nvim/editor-tools.json` and system dependencies in `Brewfile.editor`. On another configured Mac, run `git pull --ff-only` from its checkout, then `./install.sh --editor-only` to apply the published editor update.
 
-    ```bash
-    echo "alias ct='python3 ~/purpleknight-setup/cheatsheet.py'" >> ~/.zshrc
-    ```
+Installing replaces the Neovim configuration directory with the repository copy. The installer keeps diverging desktop files and the previous editor configuration under `~/.local/state/purpleknight-setup/backups/` and prints the backup path. The shortcut helper and its Python environment live in `~/.local/share/purpleknight-setup/`. Moving the checkout afterwards does not break `ct`.
 
-4. **Launch AeroSpace** from `/Applications/AeroSpace.app` and grant Accessibility permission when prompted.
+### Language support
 
-5. **Configure macOS:**
-    - System Settings → Desktop & Dock → Mission Control → disable **"Displays have separate Spaces"** (requires logout).
+The editor keeps its existing Python, TypeScript, JavaScript, Dart and Flutter, shell, Lua, SQL, Docker, YAML, JSON, TOML and Markdown configuration. Additional integrations cover these workflows.
 
-6. **Install IntelliJ IDEA** — install [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/), then use it to install IntelliJ IDEA. AeroSpace routes it to workspace **I** automatically via app-id `com.jetbrains.intellij`.
+| Language | What the editor uses |
+|---|---|
+| GDScript and Godot shaders | Syntax parsers for scripts and shaders. For GDScript navigation and completion, open the same project in Godot so its language server is running. |
+| Go | Go language server, formatting and Delve debugging. |
+| Kotlin | Kotlin language server, ktlint formatting and debugging. For a Java 8 project, start the target in debug mode on localhost port 5005 with its Maven or Gradle wrapper, then choose **Attach to project JVM** in Neovim. The formatter uses the JDK supplied by the installer. |
+| PHP | Phpactor for navigation and completion, Composer for project dependencies, PHPCBF for formatting and PHP_CodeSniffer for checking code style. |
+| CSS and SCSS | CSS language server and syntax parsers alongside the existing Tailwind integration. |
+| Make | Makefile syntax parser. |
+
+Switching projects in the editor checks for unsaved buffers before closing the current project. Save or discard the changes and select the new project again.
 
 ## Workspace Layout
 
@@ -82,17 +77,17 @@ The script is idempotent — re-run it safely after edits.
 |----|---------|------------------|
 | 1 | Browser | Chrome |
 | 2 | Chat | Discord |
-| 3 | Git UI | Sourcetree |
-| 4 | Secrets | Bitwarden |
-| 5 | AI | Claude desktop |
-| 6 | Media | Spotify, WhatsApp |
-| 7–9 | General-purpose | — |
+| 3 | Passwords | Bitwarden |
+| 4 | AI assistants | Claude, ChatGPT |
+| 5 | Music | Spotify |
+| 6 | Messaging | WhatsApp |
+| 7 | Game development | Godot |
+| 8–9 | General-purpose | — |
 | **T** | Terminal (Ghostty) | Ghostty |
 | **V** | Editor (Kitty/LazyVim) | Kitty |
-| **I** | IntelliJ IDEA | IntelliJ IDEA |
 | **X** | Logic Pro (DAW) | Logic Pro |
 
-Workspaces **T**, **V**, **I**, and **X** are protected: any non-owning app that lands on them is forced to floating layout, so Ghostty / Kitty / IntelliJ IDEA / Logic Pro never tile against unrelated windows. Unlike the others, **Logic Pro is not auto-launched at startup** — it stays closed until you first press `⌥ X`.
+On **T**, **V**, and **X**, windows from other apps float. AeroSpace opens Ghostty and Kitty at startup. Press `⌥ X` to open Logic Pro on demand.
 
 ## Keybindings
 
@@ -104,8 +99,8 @@ Workspaces **T**, **V**, **I**, and **X** are protected: any non-owning app that
 | `⌥ ⇧ H J K L` | Move window left / down / up / right |
 | `⌥ 1–9` | Switch to workspace 1–9 |
 | `⌥ ⇧ 1–9` | Move focused window to workspace 1–9 |
-| `⌥ T` / `⌥ V` / `⌥ I` / `⌥ X` | Switch to Ghostty / Kitty / IntelliJ IDEA / Logic Pro workspace (launches the app if it's not running) |
-| `⌥ ⇧ T` / `⌥ ⇧ V` / `⌥ ⇧ I` / `⌥ ⇧ X` | Move window to T / V / I / X |
+| `⌥ T` / `⌥ V` / `⌥ X` | Switch to the Ghostty / Kitty / Logic Pro workspace and open the app if needed |
+| `⌥ ⇧ T` / `⌥ ⇧ V` / `⌥ ⇧ X` | Move the focused window to T / V / X |
 | `⌥ Tab` / `⌥ ⇧ Tab` | Next / previous workspace (wraps) |
 | `⌥ F` | Toggle fullscreen |
 | `⌥ ⇧ F` | Toggle floating ⇄ tiling |
@@ -142,13 +137,52 @@ A Python `rich` TUI that adapts to the terminal width:
 
 Covers AeroSpace, Ghostty, LazyVim Navigate & Code, and LazyVim Debug/Test/Tools. To change a shortcut: update BOTH the relevant config file AND `cheatsheet.py`.
 
+## Agent of Empires
+
+[Agent of Empires](https://github.com/agent-of-empires/agent-of-empires) (`aoe`) is a tmux-backed session manager for AI coding agents — install it with `brew install aoe`.
+
+The installer manages one personal profile, `purpleknight`, and its Catppuccin Macchiato theme. Local project paths, sessions and logins belong to the machine. The profile template lives in [agent-of-empires/profiles/purpleknight](agent-of-empires/profiles/purpleknight/config.toml).
+
+Deliberate settings — everything else in the profile is an AoE default:
+
+| Setting | Value | Why |
+|---------|-------|-----|
+| `worktree.path_template` | `./worktrees/{branch}` | Worktrees go **inside** the repo at `<repo>/worktrees/<branch>` instead of AoE's default `../<repo>-worktrees/<branch>`, matching the existing team convention |
+| `worktree.workspace_path_template` | `../aoe-workspaces/{branch}-{session-id}` | Group multi-repository sessions under the primary repository’s parent directory |
+| `worktree.enabled` | `true` | The TUI and web new-session forms default to isolated worktrees |
+| `worktree.auto_cleanup` | `true` | AoE offers to remove its managed worktrees when their session is deleted |
+| `session.tie_workdir_to_name` | `false` | The worktree directory name comes from the branch, not the session title |
+| `session.smart_rename` | `false` | AoE never auto-renames sessions — titles stay exactly as set |
+| `session.row_tag` | `branch` | The TUI row tag shows the git branch |
+| `session.auto_stop_idle_secs` | `0` | Never auto-stop idle agents |
+| `session.default_tool` | `codex` | Default agent for new sessions; Claude Code remains selectable |
+| `theme.name` | `catppuccin-macchiato` | Personal theme preference; the installer also selects it globally for the AoE dashboard |
+| `theme.color_mode` | `truecolor` | Preserve the official 24-bit Catppuccin colors instead of reducing them to xterm-256 |
+
+For a single repository, add `worktrees/` to that project's Git ignore list if you use the default path template. For a session spanning several repositories, choose the primary project, open **Worktree** with `Ctrl+P` and select **Extra Repos** with `Ctrl+R`. Leaving **Base** empty uses the registered branch for each project. To run an independent agent in each repository, create separate sessions and give them a common group.
+
+### Personal agent settings
+
+New terminal sessions default to `~/.codex-me` for Codex and `~/.claude-me` for Claude Code. An explicitly selected agent directory takes precedence in that shell. To reapply their appearance settings separately, use the following command.
+
+```bash
+"$HOME/.local/share/purpleknight-setup/venv/bin/python" scripts/apply-agent-themes.py
+```
+
+See the [Claude theme details](claude/README.md) for color choices and restart instructions.
+
+AoE uses Surface 1 (`#494d64`) for both selection slots and Subtext 1 (`#b8c0e0`) for hints/dimmed/idle text. Text contrasts with that surface at 5.59:1 and Subtext 1 at 4.61:1. The selected surface contrasts with Base at 1.77:1, so this is a moderate-contrast theme, not a claim of high-contrast accessibility. Keep visible focus cues in addition to the fill. Mapping a particular mouse hover to these slots still requires verification in the running AoE version.
+
 ## Architecture
 
 - **AeroSpace** tiles every window by default; `on-window-detected` rules pin specific apps to their workspaces.
-- **JankyBorders** paints a 5px purple border (`#c099ff`, from TokyoNight Moon) around the focused window; inactive windows have no border.
-- **Ghostty** and **Kitty** are both TokyoNight Moon with brighter foreground (`#dce4ff`) for consistency.
+- **Ghostty**, **Kitty**, **LazyVim**, **Codex**, **Claude Code**, **OpenCode**, **AoE**, **JankyBorders**, and the `ct` cheatsheet share one Catppuccin Macchiato semantic contract. Base (`#24273a`) is the primary background; Mantle/Crust are secondary surfaces; Text is body copy; Subtext1 is secondary UI text on selectable surfaces; Overlay2 remains suitable for comments; Mauve is interactive focus; Blue is navigation; Pink is unread attention; Green/Yellow/Red are success/warning/error; Rosewater is the cursor.
+- **Ghostty and Kitty** use versioned theme files rather than bundled presets. Their background, foreground, cursor, selection and ANSI 0–15 colors are byte-for-byte equivalent. The selection is the style-guide Overlay2 composite over Base (`#3a3e53`), and Kitty's focus border deliberately uses Mauve to match AoE/OpenCode/JankyBorders.
+- **LazyVim** explicitly selects `catppuccin-macchiato`; its Catppuccin integration supplies the matching syntax semantics (Mauve keywords, Green strings, Peach numbers, Blue functions, Yellow types, Sky operators, Overlay2 comments) and themed plugin integrations. It remains opaque so Kitty and Neovim render the same Base background.
+- **Codex** selects its built-in Macchiato syntax theme in the personal profile; **Claude Code** uses the versioned custom Macchiato UI theme in the personal profile. These applications expose different theming scopes; shared palette and readable roles do not imply pixel-identical UI or control over every syntax/external-output color. **AoE** uses the shared palette with Surface 1 selections and the Macchiato Shiki theme. **OpenCode** keeps its optional built-in Macchiato theme. Terminal-default regions inherit Base from Ghostty.
+- **JankyBorders** paints a 5px Mauve (`#c6a0f6`) border around the focused window; inactive windows have no border. The cheatsheet uses the same focus, text, muted, navigation and surface roles.
+- **Starship**, **fzf**, **LazyGit**, and AoE's tmux layer do not define a competing hard-coded theme in this setup; their terminal colors inherit the shared Ghostty/Kitty ANSI palette.
 - **Kitty** is configured with `shell nvim` — it boots straight into LazyVim, behaving like a native editor window.
-- **IntelliJ IDEA** is launched from the Toolbox-managed location at `~/Applications/IntelliJ IDEA.app`.
 
 ## Uninstall
 
@@ -156,12 +190,17 @@ Covers AeroSpace, Ghostty, LazyVim Navigate & Code, and LazyVim Debug/Test/Tools
 ./uninstall.sh
 ```
 
-Removes AeroSpace, Ghostty, Kitty configs and the `ct` alias. Optionally also uninstalls the brew packages. Neovim config/state is preserved by default (see the script's output for the manual purge command). IntelliJ IDEA and JetBrains Toolbox are **not** touched.
+The script previews desktop removal and asks for confirmation. It checks managed desktop files against the repository before removing them and keeps edited files. A separate prompt covers removing the four desktop packages. Neovim, agent profiles, logins and backups are preserved. Open a new terminal to reload your shell settings.
 
 ## Known Limitations
 
-- AeroSpace is in public beta (v0.20.3). `resize smart` can occasionally cause layout glitches — run `aerospace flatten-workspace-tree` (or `⌥ ⇧ R`) to reset.
+- If `resize smart` disrupts the layout, press `⌥ ⇧ R` to flatten and rebalance the current workspace.
 - Apps enforce their own minimum window size; tiles cannot be resized below those constraints.
+- The AoE project registry (`projects.json`) is machine-local and never committed — on a new machine, repos must be registered before they appear in native multi-repo pickers.
+- Homebrew core can lag behind a new upstream AoE release; verify both `aoe --version` and `brew info aoe` before expecting `brew upgrade aoe` to install it.
+- IntelliJ's UI/editor theme is plugin-managed and is not deployed by `install.sh`; install the official Catppuccin Theme plugin and select Macchiato in both settings panes after each fresh IDE installation.
+- In AoE 1.14.1, `aoe -p purpleknight settings explain ...` reports only the global/schema layers for several profile keys. A disposable-session probe verified that creation still applies the profile (`opencode`, worktree enabled, and `./worktrees/{branch}`); use an actual new-session preview rather than that command to audit these keys until upgrading.
+- In AoE 1.15.0, the TUI Help overlay renders shortcut keys with the `waiting` color instead of `help_key`. Keeping waiting/warning states semantically Yellow therefore also leaves those Help keys Yellow; this is an upstream rendering limitation, not a palette mismatch.
 
 ## License
 
