@@ -1,5 +1,6 @@
 """Regression cases for personal profile migration and desktop removal."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -27,19 +28,38 @@ class PersonalSetup(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
 
+    @unittest.skipUnless(shutil.which("zsh"), "requires zsh")
+    def test_shell_drops_aliases_of_default_profiles_and_keeps_separate_profiles(self):
+        for name in (".codex", ".claude"):
+            (self.root / name).mkdir()
+            (self.root / f"{name}-me").symlink_to(name)
+            (self.root / f"{name}-other").mkdir()
+        for suffix in ("", "-me", "-other"):
+            with self.subTest(suffix=suffix):
+                profiles = {"CODEX_HOME": str(self.root / f".codex{suffix}"),
+                            "CLAUDE_CONFIG_DIR": str(self.root / f".claude{suffix}")}
+                result = subprocess.run(
+                    ["zsh", "-fc", 'source "$1"; echo "$CODEX_HOME|$CLAUDE_CONFIG_DIR"',
+                     "zsh", str(REPO / "shell/shell.zsh")],
+                    env={**os.environ, "HOME": str(self.root), **profiles},
+                    text=True, capture_output=True, check=True,
+                )
+                expected = "|".join(profiles.values()) if suffix == "-other" else "|"
+                self.assertEqual(result.stdout.strip(), expected)
+
     def test_invalid_theme_directory_stops_before_creating_codex_settings(self):
-        root = self.root / ".claude-me"
+        root = self.root / ".claude"
         root.mkdir()
         (root / "themes").write_text("personal file")
         result = apply_settings(self.root)
         self.assertNotEqual(result.returncode, 0)
-        self.assertFalse((self.root / ".codex-me").exists())
+        self.assertFalse((self.root / ".codex").exists())
         self.assertEqual((root / "themes").read_text(), "personal file")
 
     def test_account_links_refused_before_any_file_changes(self):
         for index, relative in enumerate((
-            ".codex-me", ".claude-me", ".codex-me/config.toml", ".claude-me/settings.json",
-            ".claude-me/themes", f".claude-me/themes/{THEME}.json",
+            ".codex", ".claude", ".codex/config.toml", ".claude/settings.json",
+            ".claude/themes", f".claude/themes/{THEME}.json",
         )):
             with self.subTest(relative=relative):
                 home = self.root / str(index)
@@ -70,6 +90,22 @@ class PersonalSetup(unittest.TestCase):
                 self.assertIn("symbolic link", result.stderr)
                 self.assertEqual(snapshot(home), before)
 
+    def test_first_install_uses_personal_profile_without_changing_the_view(self):
+        relative = Path("profiles/purpleknight/config.toml")
+        root = self.root / ".agent-of-empires"
+        profile = root / relative
+        profile.parent.mkdir(parents=True)
+        template = REPO / "agent-of-empires" / relative
+        shutil.copyfile(template, profile)
+        apply_settings(self.root).check_returncode()
+        self.assertEqual(profile.read_bytes(), template.read_bytes())
+        settings = tomllib.loads(profile.read_text())
+        self.assertEqual(settings["session"]["default_tool"], "opencode")
+        self.assertEqual(settings["session"]["row_tag"], "branch")
+        self.assertTrue(settings["worktree"]["enabled"])
+        global_settings = tomllib.loads((root / "config.toml").read_text())
+        self.assertEqual(global_settings["session"], {"default_tool": "opencode"})
+
     def test_toml_forms_and_unmanaged_settings_survive_reinstall(self):
         for index, config in enumerate((
             'tui.extra = 1\ntui.theme = "old"', '"tui" . "extra" = 1',
@@ -77,24 +113,34 @@ class PersonalSetup(unittest.TestCase):
         )):
             with self.subTest(config=config):
                 home = self.root / str(index)
-                codex = home / ".codex-me/config.toml"
+                codex = home / ".codex/config.toml"
                 codex.parent.mkdir(parents=True)
                 codex.write_text(config + ' # keep me\n')
-                aoe = home / ".config/agent-of-empires/profiles/purpleknight/config.toml"
+                aoe_root = home / ".config/agent-of-empires"
+                aoe = aoe_root / "profiles/purpleknight/config.toml"
                 aoe.parent.mkdir(parents=True)
-                aoe.write_text('environment = [\n"OTHER=value", # keep variable\n"CODEX_HOME=old",\n]\n'
+                global_config = aoe_root / "config.toml"
+                global_config.write_text('[session]\ndefault_tool = "codex"\nagent_status_hooks = true\n')
+                previous_tool = 'session.default_tool = "codex"\n' if index % 2 else ""
+                aoe.write_text('environment = [\n"OTHER=value", # keep variable\n'
+                               '"CODEX_HOME=old",\n"CLAUDE_CONFIG_DIR=old",\n]\n'
+                               f'{previous_tool}'
                                '"session"."custom" = true\ntheme = { color_mode = "old" } # keep theme\n')
                 apply_settings(home).check_returncode()
                 self.assertEqual(tomllib.loads(codex.read_text()), {"tui": {"extra": 1, "theme": THEME}})
                 self.assertIn("# keep me", codex.read_text())
                 self.assertIn("# keep variable", aoe.read_text())
                 self.assertIn("# keep theme", aoe.read_text())
+                self.assertEqual(tomllib.loads(global_config.read_text())["session"],
+                                 {"default_tool": "opencode", "agent_status_hooks": True})
                 self.assertEqual(tomllib.loads(aoe.read_text()), {
-                    "session": {"custom": True, "default_tool": "codex"},
+                    "session": {"custom": True, "default_tool": "opencode"},
                     "theme": {"color_mode": "truecolor", "name": THEME},
-                    "environment": ["OTHER=value", f"CODEX_HOME={home}/.codex-me",
-                                    f"CLAUDE_CONFIG_DIR={home}/.claude-me"],
+                    "environment": ["OTHER=value"],
                 })
+                self.assertTrue((home / ".claude/settings.json").is_file())
+                self.assertFalse((home / ".codex-me").exists())
+                self.assertFalse((home / ".claude-me").exists())
                 again = apply_settings(home)
                 again.check_returncode()
                 self.assertIn("no files changed", again.stdout)
@@ -122,6 +168,16 @@ class PersonalSetup(unittest.TestCase):
         )
         include.write_bytes(generated)
         before = {p: p.read_bytes() for p in config.rglob("*") if p.is_file()}
+        opencode = config / "opencode"
+        opencode.mkdir()
+        local = opencode / "opencode.jsonc"
+        local.write_text('{"model": "local/custom"}')
+        before[local] = local.read_bytes()
+        cli = REPO / "opencode/cli.json"
+        self.assertEqual(json.loads(cli.read_text()), {
+            "$schema": "https://opencode.ai/v2/cli.json", "theme": {"name": THEME},
+        })
+        shutil.copyfile(cli, opencode / cli.name)
         subprocess.run(["/bin/bash", str(REPO / "uninstall.sh")], check=True, input="y\nn\n",
                        text=True, capture_output=True, cwd=home,
                        env={"HOME": str(home), "PATH": f"{fakebin}:/bin:/usr/bin"})

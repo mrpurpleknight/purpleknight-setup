@@ -12,6 +12,6 @@ cask "ghostty"
 # Assistenti personali
 brew "tmux"
 brew "aoe"
-brew "anomalyco/tap/opencode", trusted: true
+brew "anomalyco/tap/opencode-v2", trusted: true
 cask "claude-code"
 cask "codex"

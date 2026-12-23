@@ -29,7 +29,7 @@ pkill -x borders 2>/dev/null || true
 pkill -x AeroSpace 2>/dev/null || true
 
 remove_matching "$repo_root/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
-for item in ghostty/config kitty/kitty.conf opencode/tui.json; do
+for item in ghostty/config kitty/kitty.conf opencode/cli.json; do
     remove_matching "$repo_root/$item" "$config_dir/$item"
 done
 for item in ghostty/config kitty/kitty.conf; do

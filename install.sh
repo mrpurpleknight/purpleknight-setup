@@ -216,7 +216,7 @@ if "$editor_only"; then
 else
     step "Configurazione desktop" "2/$steps"
     deploy "$repo/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
-    for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/tui.json; do
+    for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json; do
         deploy "$repo/$file" "$config/$file"
     done
 fi

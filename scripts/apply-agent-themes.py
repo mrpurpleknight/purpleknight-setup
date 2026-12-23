@@ -26,7 +26,7 @@ def aoe_root(home):
     return legacy
 
 
-def update_settings(text, sections, homes=None):
+def update_settings(text, sections, *, use_default_homes=False):
     doc = tomlkit.parse(text)
     for name, values in sections.items():
         if name not in doc:
@@ -38,23 +38,13 @@ def update_settings(text, sections, homes=None):
                 if doc[name].get(key) != value:
                     doc[name][key] = value
 
-    if homes:
-        if "environment" not in doc:
-            doc["environment"] = []
+    if use_default_homes and "environment" in doc:
         env = doc["environment"]
         if not isinstance(env, list) or not all(isinstance(item, str) for item in env):
             raise ValueError("Expected an array of strings for the AoE environment")
-        for key, path in homes.items():
-            value = f"{key}={path}"
-            matches = [i for i, item in enumerate(env) if item.partition("=")[0] == key]
-            if not matches:
-                env.append(value)
-            else:
-                first, *duplicates = matches
-                if env[first] != value:
-                    env[first] = value
-                for index in reversed(duplicates):
-                    del env[index]
+        for index in reversed(range(len(env))):
+            if env[index].partition("=")[0] in {"CODEX_HOME", "CLAUDE_CONFIG_DIR"}:
+                del env[index]
     return doc.as_string()
 
 
@@ -65,14 +55,13 @@ def check_destination(path, home):
             break
         if component.is_symlink():
             raise SystemExit(f"Agent settings point through a symbolic link at {component}. "
-                             "Use separate personal directories and regular config files.")
+                             "Use regular directories and config files.")
         if component != path and component.exists() and not component.is_dir():
             raise SystemExit(f"Expected a directory at {component}.")
 
 
 def plan_changes(home):
     changes = []
-    homes = {"CODEX_HOME": home / ".codex-me", "CLAUDE_CONFIG_DIR": home / ".claude-me"}
 
     def plan(path, transform):
         check_destination(path, home)
@@ -81,7 +70,7 @@ def plan_changes(home):
         if before != after:
             changes.append((path, before, after))
 
-    plan(homes["CODEX_HOME"] / "config.toml",
+    plan(home / ".codex" / "config.toml",
          lambda text: update_settings(text, {"tui": {"theme": THEME}}))
 
     claude_theme = (REPO / "claude/themes" / f"{THEME}.json").read_text()
@@ -94,7 +83,7 @@ def plan_changes(home):
         settings["theme"] = f"custom:{THEME}"
         return json.dumps(settings, indent=2, ensure_ascii=False) + "\n"
 
-    root = homes["CLAUDE_CONFIG_DIR"]
+    root = home / ".claude"
     plan(root / "themes" / f"{THEME}.json", lambda _: claude_theme)
     plan(root / "settings.json", claude_settings)
 
@@ -105,13 +94,15 @@ def plan_changes(home):
         tomllib.loads(source)
         plan(aoe / "themes" / f"{THEME}.toml", lambda _: source)
 
-        theme = {"theme": {"name": THEME, "color_mode": "truecolor"}}
-        plan(aoe / "config.toml", lambda text: update_settings(text, theme))
-        profile = aoe / "profiles/purpleknight/config.toml"
+        settings = {"theme": {"name": THEME, "color_mode": "truecolor"}}
+        relative = Path("profiles/purpleknight/config.toml")
+        profile = aoe / relative
         check_destination(profile, home)
         if profile.is_file():
-            settings = {**theme, "session": {"default_tool": "codex"}}
-            plan(profile, lambda text: update_settings(text, settings, homes))
+            template = tomllib.loads((REPO / "agent-of-empires" / relative).read_text())
+            settings["session"] = {"default_tool": template["session"]["default_tool"]}
+            plan(profile, lambda text: update_settings(text, settings, use_default_homes=True))
+        plan(aoe / "config.toml", lambda text: update_settings(text, settings))
     return changes
 
 

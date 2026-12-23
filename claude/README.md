@@ -29,8 +29,7 @@ After installation, run the helper from the repository root.
 "$HOME/.local/share/purpleknight-setup/venv/bin/python" scripts/apply-agent-themes.py
 ```
 
-The installer configures the personal `claude` command to use
-`~/.claude-me` and the personal `codex` command to use `~/.codex-me`.
+Claude Code uses `~/.claude` and Codex uses `~/.codex` by default.
 The helper creates both directories on first use and selects Macchiato in each.
 Sign in to each agent on the new machine. Agent of Empires uses the same
 directories through its `purpleknight` profile. The helper backs up existing

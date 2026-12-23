@@ -11,9 +11,9 @@ A reproducible macOS desktop environment built around tiling window management, 
 | [Ghostty](https://ghostty.org) | Primary terminal (workspace **T**) | 1.4.0 |
 | [Kitty](https://sw.kovidgoyal.net/kitty/) | Dedicated LazyVim host (workspace **V**) | 0.51.1 |
 | [Neovim](https://neovim.io) / [LazyVim](https://www.lazyvim.org) | Catppuccin-themed editor running inside Kitty | Neovim 0.13.0 / LazyVim 16.0.3 |
-| [Codex](https://developers.openai.com/codex/) | Default personal agent with Macchiato syntax | 0.177.1 |
+| [Codex](https://developers.openai.com/codex/) | Coding agent with Macchiato syntax | 0.177.1 |
 | [Claude Code](https://code.claude.com/) | Alternative agent with a shared custom Macchiato theme | 2.1.345 |
-| [OpenCode](https://opencode.ai) | Optional agent with the Macchiato theme and the goal plugin | 1.19.6 |
+| [OpenCode](https://opencode.ai) | Default agent in Agent of Empires with the Macchiato theme and built-in goals | 2.6.7 |
 | [IntelliJ IDEA](https://www.jetbrains.com/idea/) | Optional editor installed through JetBrains Toolbox | — |
 | [Logic Pro](https://www.apple.com/logic-pro/) | DAW (workspace **X**) — launched on demand, not at startup | — |
 | [Agent of Empires](https://github.com/agent-of-empires/agent-of-empires) | tmux-backed session manager for AI coding agents (`aoe`) — profile config only | 1.26.0 |
@@ -155,7 +155,7 @@ Deliberate settings — everything else in the profile is an AoE default:
 | `session.smart_rename` | `false` | AoE never auto-renames sessions — titles stay exactly as set |
 | `session.row_tag` | `branch` | The TUI row tag shows the git branch |
 | `session.auto_stop_idle_secs` | `0` | Never auto-stop idle agents |
-| `session.default_tool` | `codex` | Default agent for new sessions; Claude Code remains selectable |
+| `session.default_tool` | `opencode` | Default for new sessions. Codex and Claude Code remain selectable. |
 | `theme.name` | `catppuccin-macchiato` | Personal theme preference; the installer also selects it globally for the AoE dashboard |
 | `theme.color_mode` | `truecolor` | Preserve the official 24-bit Catppuccin colors instead of reducing them to xterm-256 |
 
@@ -163,7 +163,7 @@ For a single repository, add `worktrees/` to that project's Git ignore list if y
 
 ### Personal agent settings
 
-New terminal sessions default to `~/.codex-me` for Codex and `~/.claude-me` for Claude Code. An explicitly selected agent directory takes precedence in that shell. To reapply their appearance settings separately, use the following command.
+New terminal sessions default to `~/.codex` for Codex and `~/.claude` for Claude Code. For a separate profile, set `CODEX_HOME` to `~/.codex-<name>` or `CLAUDE_CONFIG_DIR` to `~/.claude-<name>` for that command only. To reapply their appearance settings separately, use the following command.
 
 ```bash
 "$HOME/.local/share/purpleknight-setup/venv/bin/python" scripts/apply-agent-themes.py
