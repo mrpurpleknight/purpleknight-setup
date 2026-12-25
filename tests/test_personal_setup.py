@@ -176,6 +176,9 @@ class PersonalSetup(unittest.TestCase):
         cli = REPO / "opencode/cli.json"
         self.assertEqual(json.loads(cli.read_text())["theme"], {"name": THEME})
         shutil.copytree(cli.parent, opencode, dirs_exist_ok=True)
+        state = home / ".local/state/opencode/latest/tui"
+        shutil.move(opencode / "state", state)
+        self.assertEqual([json.loads(p.read_text()) for p in state.iterdir()], [{"open": False}])
         tmux = home / ".tmux.conf"
         shutil.copyfile(REPO / "tmux/tmux.conf", tmux)
         subprocess.run(["/bin/bash", str(REPO / "uninstall.sh")], check=True, input="y\nn\n",
@@ -184,6 +187,7 @@ class PersonalSetup(unittest.TestCase):
         self.assertEqual({p: p.read_bytes() for p in config.rglob("*") if p.is_file()}, before)
         self.assertEqual(list(opencode.iterdir()), [local])
         self.assertFalse(tmux.exists())
+        self.assertEqual(list(state.iterdir()), [])
 
 
 if __name__ == "__main__":

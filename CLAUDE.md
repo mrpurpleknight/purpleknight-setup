@@ -25,6 +25,7 @@ purpleknight-setup/
 ├── opencode/
 │   ├── cli.json           # Theme selection and session view → deployed to ~/.config/opencode/
 │   ├── themes/catppuccin-macchiato.json # Replaces the built-in theme of the same name
+│   ├── state/             # Starts with the MCP sidebar section closed → deployed to ~/.local/state/opencode/latest/tui/
 │   └── plugins/thinking-color/tui.ts    # Reasoning text color
 ├── tmux/
 │   └── tmux.conf          # Exact colors inside tmux → deployed to ~/.tmux.conf

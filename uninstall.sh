@@ -30,6 +30,8 @@ pkill -x AeroSpace 2>/dev/null || true
 
 remove_matching "$repo_root/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
 remove_matching "$repo_root/tmux/tmux.conf" "$HOME/.tmux.conf"
+remove_matching "$repo_root/opencode/state/plugin.opencode.sidebar.mcp.view.json" \
+    "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
 for item in ghostty/config kitty/kitty.conf opencode/cli.json \
     opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts; do
     remove_matching "$repo_root/$item" "$config_dir/$item"

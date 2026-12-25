@@ -217,6 +217,8 @@ else
     step "Configurazione desktop" "2/$steps"
     deploy "$repo/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
     deploy "$repo/tmux/tmux.conf" "$HOME/.tmux.conf"
+    deploy "$repo/opencode/state/plugin.opencode.sidebar.mcp.view.json" \
+        "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
     for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json \
         opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts; do
         deploy "$repo/$file" "$config/$file"
