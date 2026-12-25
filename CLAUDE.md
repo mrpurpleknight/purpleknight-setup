@@ -28,7 +28,7 @@ purpleknight-setup/
 │   ├── state/             # Starts with the MCP sidebar section closed → deployed to ~/.local/state/opencode/latest/tui/
 │   └── plugins/
 │       ├── thinking-color/tui.ts        # Reasoning text color
-│       ├── default-effort/server.ts     # Starts every model at high
+│       ├── default-effort/              # Starts every model (server.ts) and new session (tui.ts) at high
 │       └── effort-keys/tui.ts           # Shift+Up and Shift+Down change the level
 ├── tmux/
 │   └── tmux.conf          # Exact colors inside tmux → deployed to ~/.tmux.conf

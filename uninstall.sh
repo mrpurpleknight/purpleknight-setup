@@ -34,7 +34,8 @@ remove_matching "$repo_root/opencode/state/plugin.opencode.sidebar.mcp.view.json
     "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
 for item in ghostty/config kitty/kitty.conf opencode/cli.json \
     opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts \
-    opencode/plugins/default-effort/server.ts opencode/plugins/effort-keys/tui.ts; do
+    opencode/plugins/default-effort/server.ts opencode/plugins/default-effort/tui.ts \
+    opencode/plugins/effort-keys/tui.ts; do
     remove_matching "$repo_root/$item" "$config_dir/$item"
 done
 for item in ghostty/config kitty/kitty.conf; do

@@ -221,7 +221,8 @@ else
         "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
     for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json \
         opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts \
-        opencode/plugins/default-effort/server.ts opencode/plugins/effort-keys/tui.ts; do
+        opencode/plugins/default-effort/server.ts opencode/plugins/default-effort/tui.ts \
+        opencode/plugins/effort-keys/tui.ts; do
         deploy "$repo/$file" "$config/$file"
     done
     # AgentKit is a private repository, so its OpenCode plugins need an existing checkout.

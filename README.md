@@ -35,8 +35,9 @@ For an existing Mac where you only want the editor, run `./install.sh --editor-o
 
 ### OpenCode effort
 
-- Every model that offers a `high` level [starts there](opencode/plugins/default-effort/server.ts), including models added later. An explicit setting in `opencode.jsonc` takes priority.
-- `⇧ ↑` and `⇧ ↓` [raise or lower the level](opencode/plugins/effort-keys/tui.ts). OpenCode remembers the last choice for each model and uses it for new sessions too.
+- Every model that offers a `high` level [starts there](opencode/plugins/default-effort/server.ts), including models added later.
+- Every new session [starts at `high` too](opencode/plugins/default-effort/tui.ts), whatever level you used last. Open and resumed sessions keep their own level.
+- `⇧ ↑` and `⇧ ↓` [raise or lower the level](opencode/plugins/effort-keys/tui.ts). The choice lasts for that session.
 - Writing `ultrathink` in a message runs that request at `max`, or at the highest level up to it that the model offers. This keyword, Usage and Activity come from AgentKit, a private repository. The installer adds them from `~/agentkit`, or from `AGENTKIT_DIR`, and tells you when the checkout is missing. Without it the sidebar shows no context usage, which stays in the footer. Clone it first, or run `./install.sh` again later.
 
 ### First use
