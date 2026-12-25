@@ -23,7 +23,11 @@ purpleknight-setup/
 ├── scripts/               # Editor restore and personal agent settings
 ├── claude/themes/catppuccin-macchiato.json # Personal Claude theme
 ├── opencode/
-│   └── cli.json           # Official built-in Catppuccin Macchiato selection
+│   ├── cli.json           # Theme selection and session view → deployed to ~/.config/opencode/
+│   ├── themes/catppuccin-macchiato.json # Replaces the built-in theme of the same name
+│   └── plugins/thinking-color/tui.ts    # Reasoning text color
+├── tmux/
+│   └── tmux.conf          # Exact colors inside tmux → deployed to ~/.tmux.conf
 ├── ghostty/
 │   ├── config             # Ghostty terminal config → deployed to ~/.config/ghostty/config
 │   └── themes/catppuccin-macchiato.conf
@@ -78,7 +82,7 @@ purpleknight-setup/
 - **`session.row_tag = "branch"`** — the TUI row tag shows the git branch
 - **`session.auto_stop_idle_secs = 0`** — idle agents are never auto-stopped; sessions stay alive until closed by hand
 - **`session.default_tool = "opencode"`** — new sessions use OpenCode. The setup script reads this value from the tracked profile and applies it to the global and personal settings.
-- **Catppuccin Macchiato** is selected globally for the dashboard and in its personal profile. Codex uses its built-in Macchiato syntax theme. Claude uses `claude/themes/catppuccin-macchiato.json`. OpenCode selects its built-in flavor from `opencode/cli.json`.
+- **Catppuccin Macchiato** is selected globally for the dashboard and in its personal profile. Codex uses its built-in Macchiato syntax theme. Claude uses `claude/themes/catppuccin-macchiato.json`. OpenCode uses `opencode/themes/catppuccin-macchiato.json`, a copy of the 2.6.7 built-in theme with three changes: `textMuted` is Subtext0, `accent` is Mauve and `markdownStrong` is Text. Built-in theme updates do not reach this copy. Reasoning is `#d793d1`, set in the `thinking-color` plugin because themes have no reasoning color.
 - **Native multi-repo workflow** — register repos once, then in the TUI use `n` → Worktree → `Ctrl+P` → Extra Repos → `Ctrl+R`. This creates one session/agent at a shared non-Git workspace root; every selected repo is a sibling Git worktree. To get one agent per repo and retain `<repo>/worktrees/<branch>`, create separate sessions with Extra Repos empty and assign them the same AoE group.
 
 ### Cheatsheet
@@ -101,7 +105,7 @@ Configs live under version control in this repo and are **copied** into `~/` (no
 - **Kitty and Neovim** use `./install.sh --editor-only`. It generates Kitty's Homebrew paths for the machine, backs up the previous configuration and restores Neovim. Edit plugin specifications under `nvim/` and save their tested commits in `nvim/lazy-lock.json`. Update `nvim/editor-tools.json` for language tools and parsers, and `Brewfile.editor` for system dependencies.
 - Run `scripts/apply-agent-themes.py` with the Python interpreter in the managed virtual environment to update the personal agent preferences. The personal profile uses the default directories `~/.codex` and `~/.claude`. Existing files receive backups before edits.
 - **AoE profile**: Edit `agent-of-empires/profiles/purpleknight/config.toml`, copy to `~/.agent-of-empires/profiles/purpleknight/config.toml`. Back the live file up first (`.bak-$(date +%Y%m%d)`) — AoE rewrites it when settings are changed from the TUI, so the machine copy can be ahead of the repo. Restart the TUI to pick up changes. Never commit `projects.json` or the global `~/.agent-of-empires/config.toml`.
-- **AoE/OpenCode themes**: Edit the versioned theme files, copy them to `~/.agent-of-empires/themes/` and `~/.config/opencode/cli.json`, then restart the TUIs. Keep the AoE color values tied to Catppuccin's official Macchiato palette and its `[syntax]` theme set to `catppuccin-macchiato`.
+- **AoE/OpenCode themes**: Edit the versioned theme files, copy them to `~/.agent-of-empires/themes/` and the matching paths under `~/.config/opencode/`, then restart the TUIs. Keep the AoE color values tied to Catppuccin's official Macchiato palette and its `[syntax]` theme set to `catppuccin-macchiato`.
 - **Cheatsheet**: When adding/changing shortcuts, update BOTH the relevant config file AND `cheatsheet.py`.
 
 ### Keybinding Allocation

@@ -48,7 +48,7 @@ else
 Ambiente personale per macOS
 
   1. Homebrew e pacchetti del Brewfile (desktop, editor, carattere e agenti)
-  2. AeroSpace, Ghostty, Kitty e OpenCode
+  2. AeroSpace, Ghostty, Kitty, OpenCode e tmux
   3. Neovim e plugin alle revisioni salvate nel repository
   4. Agent of Empires, Codex e Claude nel profilo personale
   5. Comando ct e verifica finale
@@ -216,7 +216,9 @@ if "$editor_only"; then
 else
     step "Configurazione desktop" "2/$steps"
     deploy "$repo/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
-    for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json; do
+    deploy "$repo/tmux/tmux.conf" "$HOME/.tmux.conf"
+    for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json \
+        opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts; do
         deploy "$repo/$file" "$config/$file"
     done
 fi

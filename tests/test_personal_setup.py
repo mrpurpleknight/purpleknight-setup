@@ -174,14 +174,16 @@ class PersonalSetup(unittest.TestCase):
         local.write_text('{"model": "local/custom"}')
         before[local] = local.read_bytes()
         cli = REPO / "opencode/cli.json"
-        self.assertEqual(json.loads(cli.read_text()), {
-            "$schema": "https://opencode.ai/v2/cli.json", "theme": {"name": THEME},
-        })
-        shutil.copyfile(cli, opencode / cli.name)
+        self.assertEqual(json.loads(cli.read_text())["theme"], {"name": THEME})
+        shutil.copytree(cli.parent, opencode, dirs_exist_ok=True)
+        tmux = home / ".tmux.conf"
+        shutil.copyfile(REPO / "tmux/tmux.conf", tmux)
         subprocess.run(["/bin/bash", str(REPO / "uninstall.sh")], check=True, input="y\nn\n",
                        text=True, capture_output=True, cwd=home,
                        env={"HOME": str(home), "PATH": f"{fakebin}:/bin:/usr/bin"})
         self.assertEqual({p: p.read_bytes() for p in config.rglob("*") if p.is_file()}, before)
+        self.assertEqual(list(opencode.iterdir()), [local])
+        self.assertFalse(tmux.exists())
 
 
 if __name__ == "__main__":
