@@ -47,13 +47,22 @@
   ],
   "agents": {
     "orchestrator": {
-      "color": "#c6a0f6"
+      "color": "#c6a0f6",
+      "permissions": [
+        {
+          "action": "external_directory",
+          "resource": "~/.config/opencode/plugins/agentkit-devx/*",
+          "effect": "allow"
+        }
+      ]
     },
     "plan": {
-      "color": "#8aadf4"
+      "color": "#8aadf4",
+      "model": "claude-agent/claude-opus-5-6#high"
     },
     "build": {
-      "color": "#a5adcb"
+      "color": "#a6da95",
+      "hidden": true
     },
     "explorer": {
       "color": "#8bd5ca",
@@ -82,6 +91,26 @@
           "action": "higgsfield_*",
           "resource": "*",
           "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "devx:test-write",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "devx:test-run",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "dart-*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.config/opencode/plugins/agentkit-devx/*",
+          "effect": "allow"
         }
       ]
     },
@@ -122,6 +151,16 @@
           "action": "edit",
           "resource": "*",
           "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "devx:code-measure",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.config/opencode/plugins/agentkit-devx/*",
+          "effect": "allow"
         }
       ]
     },

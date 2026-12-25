@@ -11,9 +11,9 @@
     "enabled": false
   },
   "sidebar": {
-    "enabled": true,
-    "modelColor": "muted"
+    "enabled": false
   },
+  "sessionPresetRouting": false,
   "disabled_agents": [
     "observer",
     "designer",

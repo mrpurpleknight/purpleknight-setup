@@ -53,6 +53,9 @@ For an existing Mac where you only want the editor, run `./install.sh --editor-o
 
 - [`oh-my-opencode-slim.json`](opencode/oh-my-opencode-slim.json) sets the models. `preset` selects the team: `claude` (Opus, Sonnet and DeepSeek), `codex` (Astra, Sol and DeepSeek) or `riserva` (only DeepSeek, for when the other plans run out). Each agent moves to its next model when a plan is used up.
 - [`orchestrator_append.md`](opencode/oh-my-opencode-slim/orchestrator_append.md) decides what is handed over.
+- Orchestrator can load every skill. Fixer loads the DevX test skills and the Dart ones, Professor loads `devx:code-measure`, Oracle keeps `simplify` from the plugin. `opencode.json` sets these permissions.
+- Asking for a full analysis of the structure makes Professor measure and read the code, then Oracle tries to disprove its findings.
+- The Activity sidebar from AgentKit shows the team, so the plugin's own sidebar is off. Build is hidden, and Plan uses Opus.
 - [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. Your own `opencode.jsonc` is loaded with it and stays untouched.
 - The agents need an OpenCode Go plan. Connect it, OpenAI and Claude with `/connect`.
 

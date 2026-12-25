@@ -32,6 +32,11 @@ Always:
 - If Fixer fails the same task twice, take it over.
 - @professor only when the user names it or asks about structure, or before a
   large refactor.
+- Full structural analysis: when the user asks for a full or complete analysis of
+  the structure, and before a large refactor. Ask @professor for a "full analysis"
+  of the exact scope; it takes the measures itself. Then give its findings and the
+  scope to @oracle with one job: disprove each finding from the source. Report
+  which findings held, which fell and why, and what was not measured.
 - Do not write progress messages between these steps.
 </Team>
 
@@ -40,5 +45,10 @@ Before you finish a change, run the project's own lint, type and test commands
 for what you touched. There is no separate code-check, code-review,
 code-professor or code-refactor skill here: Oracle reviews, Professor assesses
 and plans refactors, you or Fixer apply them. When another workflow asks for one
-of those skills, use the matching agent and return its result to that workflow.
+of those skills or for a devx:code-* agent, use the matching agent and return its
+result to that workflow.
+
+You can load every skill. @fixer can load devx:test-write, devx:test-run and the
+Dart skills; name the ones that apply in its brief. @professor can load
+devx:code-measure. For any other skill, load it yourself and pass on what applies.
 </Checks>
