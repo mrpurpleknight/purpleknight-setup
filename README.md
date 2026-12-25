@@ -40,6 +40,22 @@ For an existing Mac where you only want the editor, run `./install.sh --editor-o
 - `⇧ ↑` and `⇧ ↓` [raise or lower the level](opencode/plugins/effort-keys/tui.ts). The choice lasts for that session.
 - Writing `ultrathink` in a message runs that request at `max`, or at the highest level up to it that the model offers. This keyword, Usage and Activity come from AgentKit, a private repository. The installer adds them from `~/agentkit`, or from `AGENTKIT_DIR`, and tells you when the checkout is missing. Without it the sidebar shows no context usage, which stays in the footer. Clone it first, or run `./install.sh` again later.
 
+### OpenCode agent team
+
+[oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) 3.0.10 adds an Orchestrator, which leads, decides and writes most code, and four agents. The strongest model leads and writes the code, a second strong model reviews risky changes, and a fast model on the cheaper OpenCode Go plan searches:
+
+| Agent | Job |
+|---|---|
+| Explorer | Finds code and traces behavior |
+| Fixer | Writes large, clear changes |
+| Oracle | Reviews finished changes that carry risk |
+| [Professor](opencode/oh-my-opencode-slim/professor.md) | Assesses structure and plans refactors, when you name it or before a large refactor |
+
+- [`oh-my-opencode-slim.json`](opencode/oh-my-opencode-slim.json) sets the models. `preset` selects the team: `claude` (Opus, Sonnet and DeepSeek), `codex` (Astra, Sol and DeepSeek) or `riserva` (only DeepSeek, for when the other plans run out). Each agent moves to its next model when a plan is used up.
+- [`orchestrator_append.md`](opencode/oh-my-opencode-slim/orchestrator_append.md) decides what is handed over.
+- [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. Your own `opencode.jsonc` is loaded with it and stays untouched.
+- The agents need an OpenCode Go plan. Connect it, OpenAI and Claude with `/connect`.
+
 ### First use
 
 1. Open AeroSpace and grant Accessibility access in **System Settings → Privacy & Security → Accessibility**. If you use multiple displays, turn off **Displays have separate Spaces** in **Desktop & Dock → Mission Control** and log out and back in.

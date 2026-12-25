@@ -1,0 +1,150 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "oh-my-opencode-slim@3.0.10"
+  ],
+  "policies": [
+    {
+      "action": "skill.use",
+      "resource": "devx:code-check",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "devx:code-review",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "devx:code-professor",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "devx:code-refactor",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "worktrees",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "deepwork",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "reflect",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
+      "resource": "ai-estimates",
+      "effect": "deny"
+    }
+  ],
+  "agents": {
+    "orchestrator": {
+      "color": "#c6a0f6"
+    },
+    "plan": {
+      "color": "#8aadf4"
+    },
+    "build": {
+      "color": "#a5adcb"
+    },
+    "explorer": {
+      "color": "#8bd5ca",
+      "permissions": [
+        {
+          "action": "google_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "higgsfield_*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "fixer": {
+      "color": "#f5a97f",
+      "permissions": [
+        {
+          "action": "google_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "higgsfield_*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "oracle": {
+      "color": "#f5bde6",
+      "permissions": [
+        {
+          "action": "google_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "higgsfield_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "professor": {
+      "color": "#b7bdf8",
+      "permissions": [
+        {
+          "action": "google_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "higgsfield_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "devx:code-check-style": {
+      "disabled": true
+    },
+    "devx:code-professor-architect": {
+      "disabled": true
+    },
+    "devx:code-professor-reviewer": {
+      "disabled": true
+    },
+    "devx:code-refactor-auditor": {
+      "disabled": true
+    },
+    "devx:code-refactor-planner": {
+      "disabled": true
+    },
+    "devx:code-refactor-safety": {
+      "disabled": true
+    },
+    "devx:code-review-bugs": {
+      "disabled": true
+    }
+  }
+}

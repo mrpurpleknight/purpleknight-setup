@@ -222,7 +222,8 @@ else
     for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json \
         opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts \
         opencode/plugins/default-effort/server.ts opencode/plugins/default-effort/tui.ts \
-        opencode/plugins/effort-keys/tui.ts; do
+        opencode/plugins/effort-keys/tui.ts opencode/opencode.json opencode/oh-my-opencode-slim.json \
+        opencode/oh-my-opencode-slim/orchestrator_append.md opencode/oh-my-opencode-slim/professor.md; do
         deploy "$repo/$file" "$config/$file"
     done
     # AgentKit is a private repository, so its OpenCode plugins need an existing checkout.

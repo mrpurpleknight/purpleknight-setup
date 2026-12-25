@@ -1,0 +1,210 @@
+{
+  "preset": "claude",
+  "autoUpdate": false,
+  "companion": {
+    "enabled": false
+  },
+  "interview": {
+    "enabled": false
+  },
+  "marketplace": {
+    "enabled": false
+  },
+  "sidebar": {
+    "enabled": true,
+    "modelColor": "muted"
+  },
+  "disabled_agents": [
+    "observer",
+    "designer",
+    "council",
+    "councillor"
+  ],
+  "disabled_commands": [
+    "deepwork",
+    "reflect"
+  ],
+  "presets": {
+    "squadra": {
+      "explorer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          }
+        ]
+      },
+      "fixer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          }
+        ]
+      },
+      "oracle": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          }
+        ]
+      },
+      "professor": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          }
+        ],
+        "description": "Assess code structure: responsibilities, duplication, dependencies, project rules and safe refactoring steps. Read-only.",
+        "orchestratorPrompt": "@professor owns structural assessments and refactoring plans. Use it only when the user names it or asks about structure, or before a large refactor. Check its evidence before you report."
+      }
+    },
+    "codex": {
+      "extends": "squadra",
+      "orchestrator": {
+        "model": [
+          {
+            "id": "openai/gpt-6.3-astra",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "max"
+          }
+        ]
+      },
+      "fixer": {
+        "model": [
+          {
+            "id": "openai/gpt-6.2-sol",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      },
+      "professor": {
+        "model": [
+          {
+            "id": "openai/gpt-6.3-astra",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      },
+      "oracle": {
+        "model": [
+          {
+            "id": "openai/gpt-6.2-sol",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      }
+    },
+    "claude": {
+      "extends": "squadra",
+      "orchestrator": {
+        "model": [
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "max"
+          }
+        ]
+      },
+      "fixer": {
+        "model": [
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      },
+      "professor": {
+        "model": [
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      },
+      "oracle": {
+        "model": [
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      }
+    },
+    "riserva": {
+      "extends": "squadra",
+      "orchestrator": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "max"
+          }
+        ]
+      }
+    }
+  }
+}
