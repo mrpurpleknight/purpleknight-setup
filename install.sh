@@ -220,8 +220,19 @@ else
     deploy "$repo/opencode/state/plugin.opencode.sidebar.mcp.view.json" \
         "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
     for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json \
-        opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts; do
+        opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts \
+        opencode/plugins/default-effort/server.ts opencode/plugins/effort-keys/tui.ts; do
         deploy "$repo/$file" "$config/$file"
+    done
+    # AgentKit is a private repository, so its OpenCode plugins need an existing checkout.
+    agentkit="${AGENTKIT_DIR:-$HOME/agentkit}"
+    for plugin in statusline activity ultrathink; do
+        if [[ ! -f "$agentkit/tools/opencode.py" ]]; then
+            printf 'AgentKit non trovato in %s: Usage, Activity e ultrathink non sono attivi in OpenCode.\n' "$agentkit"
+            break
+        fi
+        "$python" -IB "$agentkit/tools/opencode.py" install --plugin "$plugin" --config-dir "$config/opencode" ||
+            printf 'Plugin AgentKit %s non installato. Aggiorna %s e rilancia lo script.\n' "$plugin" "$agentkit"
     done
 fi
 for file in kitty/kitty.conf kitty/themes/catppuccin-macchiato.conf; do

@@ -33,6 +33,12 @@ You can clone the repository in a directory of your choice. Run `./install.sh --
 
 For an existing Mac where you only want the editor, run `./install.sh --editor-only --plan` to see the dependencies, then `./install.sh --editor-only`. This mode installs Kitty, its font, Neovim and the language tools. The desktop and agent setup have a separate installation path.
 
+### OpenCode effort
+
+- Every model that offers a `high` level [starts there](opencode/plugins/default-effort/server.ts), including models added later. An explicit setting in `opencode.jsonc` takes priority.
+- `⇧ ↑` and `⇧ ↓` [raise or lower the level](opencode/plugins/effort-keys/tui.ts). OpenCode remembers the last choice for each model and uses it for new sessions too.
+- Writing `ultrathink` in a message runs that request at `max`, or at the highest level up to it that the model offers. This keyword, Usage and Activity come from AgentKit, a private repository. The installer adds them from `~/agentkit`, or from `AGENTKIT_DIR`, and tells you when the checkout is missing. Without it the sidebar shows no context usage, which stays in the footer. Clone it first, or run `./install.sh` again later.
+
 ### First use
 
 1. Open AeroSpace and grant Accessibility access in **System Settings → Privacy & Security → Accessibility**. If you use multiple displays, turn off **Displays have separate Spaces** in **Desktop & Dock → Mission Control** and log out and back in.
@@ -190,7 +196,7 @@ AoE uses Surface 1 (`#494d64`) for both selection slots and Subtext 1 (`#b8c0e0`
 ./uninstall.sh
 ```
 
-The script previews desktop removal and asks for confirmation. It checks managed desktop files against the repository before removing them and keeps edited files. A separate prompt covers removing the four desktop packages. Neovim, agent profiles, logins and backups are preserved. Open a new terminal to reload your shell settings.
+The script previews desktop removal and asks for confirmation. It checks managed desktop files against the repository before removing them and keeps edited files. A separate prompt covers removing the four desktop packages. Neovim, agent profiles, AgentKit plugins, logins and backups are preserved. Open a new terminal to reload your shell settings.
 
 ## Known Limitations
 

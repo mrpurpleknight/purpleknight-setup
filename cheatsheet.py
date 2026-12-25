@@ -148,7 +148,7 @@ def _build_recipes(wide=False):
          join(k("u", "vim"), sp("/"), k("⌃r", "vim"))),
     ])
 
-    other = section("AEROSPACE & GHOSTTY", [
+    other = section("AEROSPACE, GHOSTTY & OPENCODE", [
         ("Layout broken",
          join(k("⌥", "accent"), k("⇧", "accent"), k("R", "accent")), True),
         ("App in wrong workspace",
@@ -163,6 +163,8 @@ def _build_recipes(wide=False):
          join(k("⌘"), k("↑"))),
         ("Switch workspace",
          join(k("⌥"), k("T"), sp("/"), k("⌥"), k("V"), sp("/"), k("⌥"), k("X"))),
+        ("Raise / lower AI effort",
+         join(k("⇧"), k("↑"), sp("/"), k("⇧"), k("↓"))),
     ])
 
     if wide:

@@ -33,7 +33,8 @@ remove_matching "$repo_root/tmux/tmux.conf" "$HOME/.tmux.conf"
 remove_matching "$repo_root/opencode/state/plugin.opencode.sidebar.mcp.view.json" \
     "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
 for item in ghostty/config kitty/kitty.conf opencode/cli.json \
-    opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts; do
+    opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts \
+    opencode/plugins/default-effort/server.ts opencode/plugins/effort-keys/tui.ts; do
     remove_matching "$repo_root/$item" "$config_dir/$item"
 done
 for item in ghostty/config kitty/kitty.conf; do
@@ -76,6 +77,7 @@ if [[ ! -e "$setup_dir/shell.zsh" && ! -e "$setup_dir/cheatsheet.py" && -f "$set
 fi
 rmdir "$config_dir/ghostty/themes" "$config_dir/kitty/themes" "$config_dir/ghostty" \
       "$config_dir/kitty" "$config_dir/opencode/themes" "$config_dir/opencode/plugins/thinking-color" \
+      "$config_dir/opencode/plugins/default-effort" "$config_dir/opencode/plugins/effort-keys" \
       "$config_dir/opencode/plugins" "$config_dir/opencode" "$setup_dir" 2>/dev/null || true
 
 read -r -p "Also uninstall AeroSpace, JankyBorders, Ghostty and Kitty with Homebrew? [y/N] " packages

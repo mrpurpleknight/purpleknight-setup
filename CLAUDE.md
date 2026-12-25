@@ -23,10 +23,13 @@ purpleknight-setup/
 ├── scripts/               # Editor restore and personal agent settings
 ├── claude/themes/catppuccin-macchiato.json # Personal Claude theme
 ├── opencode/
-│   ├── cli.json           # Theme selection and session view → deployed to ~/.config/opencode/
+│   ├── cli.json           # Theme, session view and AgentKit Usage sidebar → deployed to ~/.config/opencode/
 │   ├── themes/catppuccin-macchiato.json # Replaces the built-in theme of the same name
 │   ├── state/             # Starts with the MCP sidebar section closed → deployed to ~/.local/state/opencode/latest/tui/
-│   └── plugins/thinking-color/tui.ts    # Reasoning text color
+│   └── plugins/
+│       ├── thinking-color/tui.ts        # Reasoning text color
+│       ├── default-effort/server.ts     # Starts every model at high
+│       └── effort-keys/tui.ts           # Shift+Up and Shift+Down change the level
 ├── tmux/
 │   └── tmux.conf          # Exact colors inside tmux → deployed to ~/.tmux.conf
 ├── ghostty/
@@ -108,6 +111,7 @@ Configs live under version control in this repo and are **copied** into `~/` (no
 - Run `scripts/apply-agent-themes.py` with the Python interpreter in the managed virtual environment to update the personal agent preferences. The personal profile uses the default directories `~/.codex` and `~/.claude`. Existing files receive backups before edits.
 - **AoE profile**: Edit `agent-of-empires/profiles/purpleknight/config.toml`, copy to `~/.agent-of-empires/profiles/purpleknight/config.toml`. Back the live file up first (`.bak-$(date +%Y%m%d)`) — AoE rewrites it when settings are changed from the TUI, so the machine copy can be ahead of the repo. Restart the TUI to pick up changes. Never commit `projects.json` or the global `~/.agent-of-empires/config.toml`.
 - **AoE/OpenCode themes**: Edit the versioned theme files, copy them to `~/.agent-of-empires/themes/` and the matching paths under `~/.config/opencode/`, then restart the TUIs. Keep the AoE color values tied to Catppuccin's official Macchiato palette and its `[syntax]` theme set to `catppuccin-macchiato`.
+- **OpenCode effort**: Models start at `high` through `opencode/plugins/default-effort`, not through per-model entries in `opencode.jsonc`, which stays machine-local. AgentKit owns the `ultrathink` plugin; `install.sh` only installs it from a local checkout.
 - **Cheatsheet**: When adding/changing shortcuts, update BOTH the relevant config file AND `cheatsheet.py`.
 
 ### Keybinding Allocation
