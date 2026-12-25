@@ -37,7 +37,7 @@ for item in ghostty/config kitty/kitty.conf opencode/cli.json \
     opencode/plugins/default-effort/server.ts opencode/plugins/default-effort/tui.ts \
     opencode/plugins/effort-keys/tui.ts opencode/opencode.json opencode/oh-my-opencode-slim.json \
     opencode/oh-my-opencode-slim/orchestrator_append.md opencode/oh-my-opencode-slim/professor.md \
-    opencode/oh-my-opencode-slim/fixer_append.md; do
+    opencode/oh-my-opencode-slim/designer_append.md; do
     remove_matching "$repo_root/$item" "$config_dir/$item"
 done
 for item in ghostty/config kitty/kitty.conf; do

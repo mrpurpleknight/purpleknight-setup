@@ -114,6 +114,31 @@
         }
       ]
     },
+    "designer": {
+      "color": "#eed49f",
+      "permissions": [
+        {
+          "action": "google_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "higgsfield_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "playwright-browser-qa",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "dart-*",
+          "effect": "allow"
+        }
+      ]
+    },
     "oracle": {
       "color": "#f5bde6",
       "permissions": [

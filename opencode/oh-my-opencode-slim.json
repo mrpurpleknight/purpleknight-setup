@@ -16,7 +16,6 @@
   "sessionPresetRouting": false,
   "disabled_agents": [
     "observer",
-    "designer",
     "council",
     "councillor"
   ],
@@ -39,6 +38,18 @@
         ]
       },
       "fixer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          }
+        ]
+      },
+      "designer": {
         "model": [
           {
             "id": "opencode-go/deepseek-v4.1-flash-fast",
@@ -111,6 +122,18 @@
           }
         ]
       },
+      "designer": {
+        "model": [
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      },
       "professor": {
         "model": [
           {
@@ -159,6 +182,18 @@
         ]
       },
       "fixer": {
+        "model": [
+          {
+            "id": "claude-agent/claude-opus-5-6",
+            "variant": "high"
+          },
+          {
+            "id": "opencode-go/deepseek-v4.1-flash-fast",
+            "variant": "high"
+          }
+        ]
+      },
+      "designer": {
         "model": [
           {
             "id": "claude-agent/claude-opus-5-6",

@@ -44,18 +44,19 @@ For an existing Mac where you only want the editor, run `./install.sh --editor-o
 
 ### OpenCode agent team
 
-[oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) 3.0.10 adds an Orchestrator, which leads, decides and writes most code, and four agents. The strongest model leads and writes the code, a second strong model reviews risky changes, and a fast model on the cheaper OpenCode Go plan searches:
+[oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) 3.0.10 adds an Orchestrator, which leads, decides and writes most code, and five agents. The strongest model leads and writes the code, a second strong model reviews risky changes, and a fast model on the cheaper OpenCode Go plan searches:
 
 | Agent | Job |
 |---|---|
 | Explorer | Finds code and traces behavior |
 | Fixer | Writes large, clear changes |
+| Designer | Designs and writes how pages and components look, then checks them in the browser |
 | Oracle | Reviews finished changes that carry risk |
 | [Professor](opencode/oh-my-opencode-slim/professor.md) | Assesses structure and plans refactors, when you name it or before a large refactor |
 
 - [`oh-my-opencode-slim.json`](opencode/oh-my-opencode-slim.json) sets the models. `preset` selects the team: `claude` (Opus, Sonnet and DeepSeek), `codex` (Astra, Sol and DeepSeek) or `riserva` (only DeepSeek, for when the other plans run out). Each agent moves to its next model when a plan is used up.
 - [`orchestrator_append.md`](opencode/oh-my-opencode-slim/orchestrator_append.md) decides what is handed over.
-- Orchestrator can load every skill. Fixer loads the DevX test skills and the Dart ones, Professor loads `devx:code-measure`, Oracle keeps `simplify` from the plugin. `opencode.json` sets these permissions.
+- Orchestrator can load every skill. Fixer loads the DevX test skills and the Dart ones, Designer the browser and Dart ones, Professor loads `devx:code-measure`, Oracle keeps `simplify` from the plugin. `opencode.json` sets these permissions.
 - Asking for a full analysis of the structure makes Professor measure and read the code, then Oracle tries to disprove its findings.
 - The Activity sidebar from AgentKit shows the team, so the plugin's own sidebar is off. Build is hidden, and Plan uses Opus.
 - [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. `opencode.jsonc`, with the connections and their permissions, comes from AgentKit and is loaded with it.

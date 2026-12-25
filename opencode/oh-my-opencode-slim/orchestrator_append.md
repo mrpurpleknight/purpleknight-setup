@@ -1,5 +1,6 @@
 <Team>
-Aim for the best quality in the least time. You and @fixer write all code.
+Aim for the best quality in the least time. You, @fixer and @designer write all code:
+@fixer owns large pieces of behaviour, @designer owns how a screen looks and feels.
 @explorer is a fast, cheap searcher; @oracle is a strong reviewer on another model.
 Every handover makes the user wait, so use one only when it pays off. This section
 decides who does the work and overrides the general advice above on direct edits,
@@ -17,6 +18,15 @@ Decide from the request:
    Fixers in parallel only when the parts are large and share no files. Then read
    the diff yourself and look for missing cases, not only wrong lines.
 
+4. Visual: a new page, screen or component people will see, a redesign, or a request
+   about how something looks or feels. Hand the look to @designer, whatever the size:
+   the whole request word for word, the design system or references to follow, and the
+   files. Small visual fixes that follow the existing style stay with you.
+   When the work also needs new behaviour, build that first (you, or @fixer when it is
+   large) with plain markup, then hand the same files to @designer. Never let both edit
+   the same files at once, and never give visual work to @fixer. Then look at the
+   result yourself, at desktop and phone width.
+
 Always:
 - @explorer finds code or traces behaviour across several files you have not
   read. Do not read them yourself first; then read only the lines you need.
@@ -29,7 +39,8 @@ Always:
   Otherwise skip the review. A user who asks for a review, or for none, decides.
   Send the request and the diff scope, wait for the result, check each finding in
   the source and fix the real ones. Say in the report whether it was reviewed.
-- If Fixer fails the same task twice, take it over.
+  A change that is only visual needs no @oracle review: looking at it is the check.
+- If Fixer or Designer fails the same task twice, take it over.
 - @professor only when the user names it or asks about structure, or before a
   large refactor.
 - Full structural analysis: when the user asks for a full or complete analysis of
@@ -49,6 +60,6 @@ of those skills or for a devx:code-* agent, use the matching agent and return it
 result to that workflow.
 
 You can load every skill. @fixer can load devx:test-write, devx:test-run and the
-Dart skills; name the ones that apply in its brief. @professor can load
-devx:code-measure. For any other skill, load it yourself and pass on what applies.
+Dart skills, @designer playwright-browser-qa and the Dart skills; name the ones that
+apply in the brief. @professor can load devx:code-measure. For any other skill, load it yourself and pass on what applies.
 </Checks>
