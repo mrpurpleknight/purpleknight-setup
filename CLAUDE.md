@@ -68,6 +68,7 @@ purpleknight-setup/
 ### LazyVim theme
 - `nvim/lua/plugins/colorscheme.lua` explicitly selects opaque `catppuccin-macchiato`; do not rely on Kitty alone because Neovim paints its own editor surfaces and syntax groups
 - Keep Catppuccin's official editor semantics and integrations: Mauve keywords/focus, Green strings/success, Peach numbers/diff headers, Blue functions/navigation, Yellow types/warnings, Sky operators/info, Teal hints, Red errors, and Overlay2 comments
+- `custom_highlights` in the same file aligns the rest with OpenCode: Mauve floating borders and Markdown headings, Text bold, Yellow italics, Overlay0 line numbers and Surface1 window separators
 - `nvim/lazy-lock.json` can still contain `tokyonight.nvim` because LazyVim ships it as an inactive fallback dependency; `vim.g.colors_name` is the authority for the active theme
 
 ### Agent of Empires
