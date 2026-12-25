@@ -1,6 +1,6 @@
 [session]
 default_tool = "opencode"
-agent_status_hooks = true
+agent_hooks = true
 auto_stop_idle_secs = 0
 row_tag = "branch"
 smart_rename = false
