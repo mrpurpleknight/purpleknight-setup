@@ -29,6 +29,8 @@ cd purpleknight-setup
 ./install.sh
 ```
 
+The installer also downloads the private [AgentKit](https://github.com/mrpurpleknight/agentkit) repository to `~/agentkit`, or uses the one in `AGENTKIT_DIR`. It asks you to sign in to GitHub first. AgentKit holds the plugins and the files that must not be public: global rules, skills, `.zshrc`, `.zshenv` and the OpenCode connections. Without it the installer sets up everything else and says what is missing.
+
 You can clone the repository in a directory of your choice. Run `./install.sh --plan` to preview the changes. Run `./install.sh --yes` to accept the plan without an interactive prompt. Use `./install.sh --help` for the available options.
 
 For an existing Mac where you only want the editor, run `./install.sh --editor-only --plan` to see the dependencies, then `./install.sh --editor-only`. This mode installs Kitty, its font, Neovim and the language tools. The desktop and agent setup have a separate installation path.
@@ -38,7 +40,7 @@ For an existing Mac where you only want the editor, run `./install.sh --editor-o
 - Every model that offers a `high` level [starts there](opencode/plugins/default-effort/server.ts), including models added later.
 - Every new session [starts at `high` too](opencode/plugins/default-effort/tui.ts), whatever level you used last. Open and resumed sessions keep their own level.
 - `⇧ ↑` and `⇧ ↓` [raise or lower the level](opencode/plugins/effort-keys/tui.ts). The choice lasts for that session.
-- Writing `ultrathink` in a message runs that request at `max`, or at the highest level up to it that the model offers. This keyword, Usage and Activity come from AgentKit, a private repository. The installer adds them from `~/agentkit`, or from `AGENTKIT_DIR`, and tells you when the checkout is missing. Without it the sidebar shows no context usage, which stays in the footer. Clone it first, or run `./install.sh` again later.
+- Writing `ultrathink` in a message runs that request at `max`, or at the highest level up to it that the model offers. This keyword, Usage and Activity come from AgentKit. Without it the sidebar shows no context usage, which stays in the footer.
 
 ### OpenCode agent team
 
@@ -56,16 +58,19 @@ For an existing Mac where you only want the editor, run `./install.sh --editor-o
 - Orchestrator can load every skill. Fixer loads the DevX test skills and the Dart ones, Professor loads `devx:code-measure`, Oracle keeps `simplify` from the plugin. `opencode.json` sets these permissions.
 - Asking for a full analysis of the structure makes Professor measure and read the code, then Oracle tries to disprove its findings.
 - The Activity sidebar from AgentKit shows the team, so the plugin's own sidebar is off. Build is hidden, and Plan uses Opus.
-- [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. Your own `opencode.jsonc` is loaded with it and stays untouched.
+- [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. `opencode.jsonc`, with the connections and their permissions, comes from AgentKit and is loaded with it.
 - The agents need an OpenCode Go plan. Connect it, OpenAI and Claude with `/connect`.
 
 ### First use
 
 1. Open AeroSpace and grant Accessibility access in **System Settings → Privacy & Security → Accessibility**. If you use multiple displays, turn off **Displays have separate Spaces** in **Desktop & Dock → Mission Control** and log out and back in.
 2. Open a new terminal for the personal agent environment. Sign into Codex, Claude Code and any editor integrations you use on this machine.
-3. Press `⌥ V` to open Kitty with Neovim. On first launch, macOS may ask you to confirm with **Open**. Run `ct` in a shell for the shortcut reference.
-4. Open your projects from their new locations. For Agent of Empires, register each project with its real path and default branch, for example `aoe -p purpleknight project add ~/projects/my-app --name my-app --base-branch main`.
-5. In a Flutter project with a `.fvmrc` file, run `fvm install` once from the project directory. This installs the Flutter and Dart version selected by that project for use by the editor.
+3. In OpenCode, connect Claude, ChatGPT and OpenCode Go with `/connect`. Then sign in to the Google and Higgsfield servers.
+4. Add the keys that the installer lists at the end. They live in the macOS Keychain, never in a file. To read one on the old Mac, run `security find-generic-password -a <account> -s <service> -w`.
+5. Install Google Chrome and run `browse install --agent none` to connect it.
+6. Press `⌥ V` to open Kitty with Neovim. On first launch, macOS may ask you to confirm with **Open**. Run `ct` in a shell for the shortcut reference.
+7. Open your projects from their new locations. For Agent of Empires, register each project with its real path and default branch, for example `aoe -p purpleknight project add ~/projects/my-app --name my-app --base-branch main`.
+8. In a Flutter project with a `.fvmrc` file, run `fvm install` once from the project directory. This installs the Flutter and Dart version selected by that project for use by the editor.
 
 The workspace table lists window routing rules. Install the applications you use in those workspaces. For Logic Pro, use the App Store account that owns it. If you use IntelliJ IDEA, install it through JetBrains Toolbox and select the Catppuccin Macchiato theme in the editor.
 

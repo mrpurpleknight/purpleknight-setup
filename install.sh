@@ -1,6 +1,11 @@
 #!/bin/bash
 set -Eeuo pipefail
 
+# Versions of the tools that Homebrew does not install.
+FLUTTER=3.50.4
+NODE_FOR_PROJECTS=24.14.0
+BROWSE=0.5.2
+
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 usage() {
     cat <<'HELP'
@@ -51,6 +56,7 @@ Ambiente personale per macOS
   2. AeroSpace, Ghostty, Kitty, OpenCode e tmux
   3. Neovim e plugin alle revisioni salvate nel repository
   4. Agent of Empires, Codex e Claude nel profilo personale
+     Con il repository privato AgentKit: regole, skill, shell, OpenCode e plugin
   5. Comando ct e verifica finale
 
 Al primo avvio dovrai autorizzare AeroSpace e accedere agli agenti.
@@ -68,7 +74,7 @@ da riga di comando di Xcode. Se manca Homebrew viene avviato il suo installatore
 ufficiale, che può richiedere privilegi amministrativi.
 PLAN
 awk -F '"' '/^# / { group=substr($0,3); next }
-    /^(brew|cask) "/ { if (group) { printf "\n  %s\n    ", group; group=""; sep="" }
+    /^(brew|cask|uv|npm) "/ { if (group) { printf "\n  %s\n    ", group; group=""; sep="" }
                      printf "%s%s", sep, $2; sep=", " }
     END { print "\n" }' "${manifests[@]}"
 [[ "$mode" != --plan ]] || exit 0
@@ -120,6 +126,19 @@ deploy() {
         return 1
     fi
     rmdir "$staged"
+}
+
+# home/ mirrors the home directory. seed/ holds files that programs also change, so it only fills gaps.
+restore_personal() {
+    local source=$1 path
+    [[ -d "$source" ]] || { todo+=("$source manca: aggiorna AgentKit con git pull"); return; }
+    while IFS= read -r -d '' path; do
+        deploy "$source/home/${path#./}" "$HOME/${path#./}"
+    done < <(cd "$source/home" && find . \( -type f -o -type l \) ! -name .DS_Store -print0)
+    while IFS= read -r -d '' path; do
+        path=${path#./}
+        [[ -e "$HOME/$path" || -L "$HOME/$path" ]] || deploy "$source/seed/$path" "$HOME/$path"
+    done < <(cd "$source/seed" && find . -type f ! -name .DS_Store -print0)
 }
 
 lock="$HOME/.local/state/purpleknight-setup/install.lock"
@@ -194,6 +213,30 @@ for cmd in "${commands[@]}"; do
     command -v "$cmd" >/dev/null || fail "Homebrew ha terminato, ma manca il comando $cmd."
 done
 
+optional() { "$@" || todo+=("Non riuscito, da ripetere: $*"); }
+todo=()
+if ! "$editor_only"; then
+    # AgentKit is a private repository. It holds the plugins and the personal files that must not be public.
+    agentkit="${AGENTKIT_DIR:-$HOME/agentkit}"
+    if [[ ! -e "$agentkit" ]]; then
+        if ! gh auth status --hostname github.com >/dev/null 2>&1 && [[ -t 0 ]]; then
+            echo "Accedi a GitHub per scaricare AgentKit, che è privato."
+            gh auth login --hostname github.com --git-protocol https --web || true
+        fi
+        gh repo clone mrpurpleknight/agentkit "$agentkit" || true
+        new_checkout=true
+    fi
+    if [[ -f "$agentkit/tools/opencode.py" ]]; then
+        command -v python3.12 >/dev/null || uv python install 3.12
+        [[ -e "$HOME/fvm/default" ]] || { optional fvm install "$FLUTTER"; optional fvm global "$FLUTTER"; }
+        optional fnm install "$NODE_FOR_PROJECTS"
+        # Fixed at the published version that this setup was tested with. It updates itself afterwards.
+        [[ -x "$HOME/.local/bin/browse" ]] || optional npm install --global --prefix "$HOME/.local" "@opencode/browse@$BROWSE"
+    else
+        todo+=("AgentKit manca in $agentkit: esegui gh auth login e rilancia lo script. Senza, mancano regole, skill, shell e plugin")
+    fi
+fi
+
 config=$("$python" -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve())' "$config")
 case "$repo/" in
     "$config/nvim/"*) fail "Sposta il checkout fuori da $config/nvim prima del ripristino." ;;
@@ -227,16 +270,16 @@ else
         opencode/oh-my-opencode-slim/fixer_append.md; do
         deploy "$repo/$file" "$config/$file"
     done
-    # AgentKit is a private repository, so its OpenCode plugins need an existing checkout.
-    agentkit="${AGENTKIT_DIR:-$HOME/agentkit}"
-    for plugin in statusline activity ultrathink; do
-        if [[ ! -f "$agentkit/tools/opencode.py" ]]; then
-            printf 'AgentKit non trovato in %s: Usage, Activity e ultrathink non sono attivi in OpenCode.\n' "$agentkit"
-            break
-        fi
-        "$python" -IB "$agentkit/tools/opencode.py" install --plugin "$plugin" --config-dir "$config/opencode" ||
-            printf 'Plugin AgentKit %s non installato. Aggiorna %s e rilancia lo script.\n' "$plugin" "$agentkit"
-    done
+    if [[ -f "$agentkit/tools/opencode.py" ]]; then
+        restore_personal "$agentkit/personal"
+        if [[ -n "${new_checkout:-}" ]]; then optional gh auth setup-git --hostname github.com; fi
+        for plugin in devx statusline activity ultrathink; do
+            optional python3.12 -IB "$agentkit/tools/opencode.py" install --plugin "$plugin" --config-dir "$config/opencode"
+        done
+        browser="$HOME/.local/share/opencode/browser-control"
+        [[ ! -f "$browser/package-lock.json" || -d "$browser/node_modules/@playwright/mcp" ]] ||
+            optional npm ci --prefix "$browser"
+    fi
 fi
 for file in kitty/kitty.conf kitty/themes/catppuccin-macchiato.conf; do
     deploy "$repo/$file" "$config/$file"
@@ -264,6 +307,9 @@ elif [[ ! -f "$profile/config.toml" ]]; then
 fi
 "$venv_python" "$repo/scripts/apply-agent-themes.py"
 aoe profile default purpleknight
+if [[ -f "$agentkit/tools/setup.py" ]]; then
+    optional python3.12 "$agentkit/tools/setup.py" --clients claude,codex --with statusline
+fi
 
 step "Configurazione del terminale e verifica finale" 5/5
 deploy "$repo/cheatsheet.py" "$runtime/cheatsheet.py"
@@ -292,3 +338,12 @@ printf '  • Avvia AeroSpace e concedi Accessibilità. Se è già aperto, esegu
 printf '  • In Mission Control disattiva gli spazi separati per monitor e accedi di nuovo a macOS.\n'
 printf '  • Apri Kitty per usare Neovim e completa i login personali per gli agenti e Copilot.\n'
 printf '  • Per progetti Flutter con .fvmrc, esegui fvm install nella cartella del progetto.\n'
+printf '  • Accedi a Claude, ChatGPT e OpenCode Go con /connect in OpenCode, e ai server Google e Higgsfield dal menu MCP.\n'
+printf '  • Per il browser: installa Google Chrome ed esegui browse install --agent none.\n'
+if [[ -f "$HOME/.zshenv" ]]; then
+    while read -r _ name account service; do
+        security find-generic-password -a "$account" -s "$service" >/dev/null 2>&1 ||
+            todo+=("Manca la chiave $name: security add-generic-password -U -a $account -s $service -w")
+    done < <(grep '^keychain_export ' "$HOME/.zshenv")
+fi
+if (( ${#todo[@]} )); then printf '\nDa completare:\n'; printf '  • %s\n' "${todo[@]}"; fi
