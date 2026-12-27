@@ -128,6 +128,11 @@
           "effect": "deny"
         },
         {
+          "action": "playwright_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
           "action": "skill",
           "resource": "playwright-browser-qa",
           "effect": "allow"
@@ -156,6 +161,11 @@
           "action": "edit",
           "resource": "*",
           "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/agentkit/personal/games/*",
+          "effect": "allow"
         }
       ]
     },
@@ -209,6 +219,107 @@
     },
     "devx:code-review-bugs": {
       "disabled": true
+    },
+    "gamedev": {
+      "color": "#a6da95",
+      "mode": "all",
+      "permissions": [
+        {
+          "action": "google_*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "higgsfield_*",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "generate_image",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "generate_video",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "peekaboo_*",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "peekaboo_image",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "peekaboo_see",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "peekaboo_list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "playwright_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "question",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "oracle",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "explorer",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "devx:game-look",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "playwright-browser-qa",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "dart-*",
+          "effect": "allow"
+        },
+        {
+          "action": "skill",
+          "resource": "devx:test-run",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/agentkit/personal/games/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.config/opencode/skills/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.config/opencode/plugins/agentkit-devx/*",
+          "effect": "allow"
+        }
+      ]
     }
   }
 }
