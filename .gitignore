@@ -10,3 +10,21 @@ agent-of-empires/**/projects.json
 agent-of-empires/**/sessions.json
 agent-of-empires/**/*.bak-*
 agent-of-empires/**/.*.lock
+
+# Local OpenCode data and private AgentKit settings do not belong in this public repo.
+opencode/service.json
+opencode/auth.json
+opencode/opencode.jsonc
+opencode/**/credentials.json
+opencode/**/.env*
+opencode/**/node_modules/
+opencode/**/.cache/
+opencode/**/cache/
+opencode/**/logs/
+opencode/**/tmp/
+opencode/**/releases/
+opencode/**/*.bak*
+opencode/**/*.log
+opencode/**/*.tmp
+opencode/**/*.pem
+opencode/**/*.key

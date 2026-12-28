@@ -1,0 +1,63 @@
+import { Plugin } from "@opencode/plugin/tui"
+import { execFile } from "node:child_process"
+import { realpath, stat } from "node:fs/promises"
+import { homedir } from "node:os"
+import { extname } from "node:path"
+import { fileURLToPath } from "node:url"
+import { promisify } from "node:util"
+
+const run = promisify(execFile)
+const media = new Set([".mp4", ".mov", ".m4v", ".mp3", ".m4a", ".wav"])
+const preview = new Set([".png", ".jpeg", ".jpg", ".gif", ".webp", ".pdf", ".heic"])
+const unsafe = /[\p{Cc}\p{Cf}]/u
+
+async function openLocal(ui, href) {
+  const url = new URL(href)
+  if (url.hostname || url.search || url.hash || unsafe.test(href)) throw new Error()
+  const path = fileURLToPath(url)
+  const home = (await realpath(homedir())) + "/"
+  if (!path.startsWith(home) || unsafe.test(path)) throw new Error()
+  const file = await realpath(path)
+  if (!file.startsWith(home) || unsafe.test(file) || !(await stat(file)).isFile()) throw new Error()
+
+  const ext = extname(file).toLowerCase()
+  const app = media.has(ext) ? "QuickTime Player" : preview.has(ext) ? "Anteprima" : "Finder"
+  const args = media.has(ext) ? ["-b", "com.apple.QuickTimePlayerX"]
+    : preview.has(ext) ? ["-b", "com.apple.Preview"] : ["-R"]
+  const confirmed = await ui.dialog.confirm({
+    title: "Apri file locale",
+    message: `${app}\n${file}`,
+    label: { confirm: app === "Finder" ? "Mostra nel Finder" : "Apri", cancel: "Annulla" },
+  })
+  if (confirmed) await run("/usr/bin/open", [...args, file])
+}
+
+export default Plugin.define({
+  id: "personal.local-links",
+  setup({ renderer, ui }) {
+    // OpenCode 2.6.7 has no link hook. Match its single-click check before dispatch.
+    const send = renderer.sendMouseEvent
+    if (process.platform !== "darwin" || typeof send !== "function" ||
+        typeof renderer.getLinkAt !== "function" || typeof renderer.getSelection !== "function") return
+    function dispatch(target, event) {
+      if (event.type === "up" && event.button === 0 && event.isDragging &&
+          !event.modifiers.ctrl && !event.modifiers.alt && !event.modifiers.shift) {
+        const selection = renderer.getSelection()
+        if (selection?.isStart && selection.behavior === "cell") {
+          const href = renderer.getLinkAt(event.x, event.y)
+          if (/^file:\/\//i.test(href)) {
+            void openLocal(ui, href).catch(() => ui.toast.show({
+              variant: "error", message: "File non disponibile o fuori dalla cartella utente.",
+            }))
+            return
+          }
+        }
+      }
+      return send.call(this, target, event)
+    }
+    renderer.sendMouseEvent = dispatch
+    return () => {
+      if (renderer.sendMouseEvent === dispatch) renderer.sendMouseEvent = send
+    }
+  },
+})

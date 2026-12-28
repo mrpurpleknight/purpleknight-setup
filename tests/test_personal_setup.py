@@ -189,6 +189,76 @@ class PersonalSetup(unittest.TestCase):
         self.assertFalse(tmux.exists())
         self.assertEqual(list(state.iterdir()), [])
 
+    def test_opencode_restore_and_read_only_audit(self):
+        config = self.root / "custom config"
+        state = self.root / "state"
+        kit = self.root / "kit"
+        env = {**os.environ, "HOME": str(self.root), "XDG_CONFIG_HOME": str(config),
+               "XDG_STATE_HOME": str(state), "AGENTKIT_DIR": str(kit)}
+        live = config / "opencode"
+        links = live / "plugins/local-links/tui.js"
+        # Exercise the installer's file selection without provisioning the whole desktop.
+        subprocess.run(["/bin/bash", "-ec", '''
+            source scripts/opencode.sh
+            copy() { mkdir -p "$(dirname "$2")"; cp "$1" "$2"; }
+            opencode_files "$PWD" "$XDG_CONFIG_HOME" copy
+        '''], cwd=REPO, env=env, check=True)
+        self.assertEqual(links.read_bytes(), (REPO / "opencode/plugins/local-links/tui.js").read_bytes())
+        self.assertEqual((live / "opencode.json").read_bytes(), (REPO / "opencode/opencode.json").read_bytes())
+
+        def audit(status):
+            run = subprocess.run(["/bin/bash", "scripts/check-opencode.sh"], cwd=REPO,
+                                 env=env, text=True, capture_output=True)
+            self.assertEqual(run.returncode, status, run.stdout + run.stderr)
+            return run.stdout + run.stderr
+
+        self.assertIn("AgentKit", audit(1))
+        private = kit / "personal/home/.config/opencode"
+        private.mkdir(parents=True)
+        (private / "opencode.jsonc").write_text("{}")
+        (live / "opencode.jsonc").write_text("{}")
+        (kit / "tools").mkdir()
+        (kit / "tools/opencode.py").write_text(
+            'import sys\nassert sys.argv[1] == "check"\n'
+            'assert sys.argv[3] in ("devx", "activity", "statusline", "ultrathink")\n'
+            'assert sys.argv[5].endswith("/custom config/opencode")\n')
+        (live / "service.json").write_text("private-marker")
+        (live / "plugins/local-links/node_modules").mkdir()
+        (live / "plugins/local-links/node_modules/ignored.js").touch()
+        for root in (self.root, kit / "personal/home"):
+            for name in (".agents/skills/example/SKILL.md", ".local/share/opencode/browser-control/package.json"):
+                path = root / name
+                path.parent.mkdir(parents=True)
+                path.write_text("{}")
+        (self.root / ".agents/skills/synced").mkdir()
+        (self.root / ".agents/skills/synced/ignored").touch()
+        alias = self.root / "config-alias"
+        alias.symlink_to(config)
+        env["XDG_CONFIG_HOME"] = str(alias)
+        audit(0)
+        (kit / "tools/opencode.py").write_text(
+            'import sys\nsys.exit(sys.argv[3] == "statusline")\n')
+        self.assertIn("statusline", audit(1))
+        links.write_text("private-marker")
+        (live / "opencode.jsonc").write_text("private-marker")
+        (live / "cli.json").unlink()
+        extra = live / "plugins/new plugin/tui.ts"
+        extra.parent.mkdir()
+        extra.write_text("private-marker")
+        (live / "oh-my-opencode-slim/new.md").touch()
+        (live / "plugins/cache").mkdir()
+        (live / "plugins/cache/tui.ts").touch()
+        (self.root / ".agents/skills/example/SKILL.md").write_text("private-marker")
+        (self.root / ".local/share/opencode/browser-control/package.json").unlink()
+        report = audit(1)
+        for path in ("local-links/tui.js", "opencode.jsonc", "cli.json", "new plugin", "new.md",
+                     "plugins/cache/tui.ts", "example/SKILL.md", "browser-control/package.json"):
+            self.assertIn(path, report)
+        self.assertNotIn("private-marker", report)
+        self.assertNotIn("service.json", report)
+        self.assertEqual(links.read_text(), "private-marker")
+        self.assertFalse((live / "cli.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

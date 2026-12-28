@@ -29,7 +29,8 @@ purpleknight-setup/
 │   └── plugins/
 │       ├── thinking-color/tui.ts        # Reasoning text color
 │       ├── default-effort/              # Starts every model (server.ts) and new session (tui.ts) at high
-│       └── effort-keys/tui.ts           # Shift+Up and Shift+Down change the level
+│       ├── effort-keys/tui.ts           # Shift+Up and Shift+Down change the level
+│       └── local-links/tui.js           # Confirm before opening local file links on macOS
 ├── tmux/
 │   └── tmux.conf          # Exact colors inside tmux → deployed to ~/.tmux.conf
 ├── ghostty/
@@ -113,6 +114,7 @@ Configs live under version control in this repo and are **copied** into `~/` (no
 - **AoE/OpenCode themes**: Edit the versioned theme files, copy them to `~/.agent-of-empires/themes/` and the matching paths under `~/.config/opencode/`, then restart the TUIs. Keep the AoE color values tied to Catppuccin's official Macchiato palette and its `[syntax]` theme set to `catppuccin-macchiato`.
 - **OpenCode agent team**: Edit `opencode/opencode.json`, `opencode/oh-my-opencode-slim.json` or the prompts in `opencode/oh-my-opencode-slim/`, copy them to the matching paths under `~/.config/opencode/`, then run `opencode reload`. The plugin version is pinned; check its changelog before raising it.
 - **OpenCode effort**: Models start at `high` through `opencode/plugins/default-effort`, not through per-model entries in `opencode.jsonc`. AgentKit owns the `ultrathink` plugin; `install.sh` only installs it from a local checkout.
+- **OpenCode files**: List public client files in `scripts/opencode.sh`. Run `./scripts/check-opencode.sh` to compare both checkouts with the installed configuration.
 - **Personal files**: This repository is public. Global rules, skills, `.zshrc`, `.zshenv` and `opencode.jsonc` live in `personal/` of the private AgentKit repository. Edit them there and re-run `./install.sh`. Keys stay in the macOS Keychain.
 - **Cheatsheet**: When adding/changing shortcuts, update BOTH the relevant config file AND `cheatsheet.py`.
 

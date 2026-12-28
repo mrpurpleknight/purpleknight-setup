@@ -35,6 +35,14 @@ You can clone the repository in a directory of your choice. Run `./install.sh --
 
 For an existing Mac where you only want the editor, run `./install.sh --editor-only --plan` to see the dependencies, then `./install.sh --editor-only`. This mode installs Kitty, its font, Neovim and the language tools. The desktop and agent setup have a separate installation path.
 
+### OpenCode files and backup check
+
+Run `./scripts/check-opencode.sh` before moving to another Mac. It compares OpenCode settings, shared skills (except `synced` and `.trash`) and browser-control files (except `README.md`, `artifacts` and installed dependencies) with both local checkouts. It checks the four AgentKit plugins and reports missing, changed or unmanaged paths without printing file contents or changing anything. Exit code 1 means something differs or could not be checked. Use `AGENTKIT_DIR` for a non-default checkout.
+
+The [shared file list](scripts/opencode.sh) controls installation, removal and the check. Keep personal client plugins here and private settings in AgentKit. Never copy the whole live directory: sign-ins, service credentials, caches and temporary files do not belong in Git. The check compares working copies, not published revisions. Save and publish the intended changes before restoring elsewhere.
+
+OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and four client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) asks before opening supported media or documents in your home folder and reveals other files in Finder. It uses an internal mouse handler tested on OpenCode 2.6.7; check a `file://` link again after upgrading.
+
 ### OpenCode effort
 
 - Every model that offers a `high` level [starts there](opencode/plugins/default-effort/server.ts), including models added later.

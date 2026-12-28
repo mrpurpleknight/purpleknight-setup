@@ -260,21 +260,16 @@ else
     step "Configurazione desktop" "2/$steps"
     deploy "$repo/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
     deploy "$repo/tmux/tmux.conf" "$HOME/.tmux.conf"
-    deploy "$repo/opencode/state/plugin.opencode.sidebar.mcp.view.json" \
-        "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui/plugin.opencode.sidebar.mcp.view.json"
-    for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf opencode/cli.json \
-        opencode/themes/catppuccin-macchiato.json opencode/plugins/thinking-color/tui.ts \
-        opencode/plugins/default-effort/server.ts opencode/plugins/default-effort/tui.ts \
-        opencode/plugins/effort-keys/tui.ts opencode/opencode.json opencode/oh-my-opencode-slim.json \
-        opencode/oh-my-opencode-slim/orchestrator_append.md opencode/oh-my-opencode-slim/professor.md \
-        opencode/oh-my-opencode-slim/designer_append.md \
-        opencode/oh-my-opencode-slim/gamedev.md; do
+    # shellcheck source=scripts/opencode.sh
+    source "$repo/scripts/opencode.sh"
+    opencode_files "$repo" "$config" deploy
+    for file in ghostty/config ghostty/themes/catppuccin-macchiato.conf; do
         deploy "$repo/$file" "$config/$file"
     done
     if [[ -f "$agentkit/tools/opencode.py" ]]; then
         restore_personal "$agentkit/personal"
         if [[ -n "${new_checkout:-}" ]]; then optional gh auth setup-git --hostname github.com; fi
-        for plugin in devx statusline activity ultrathink; do
+        for plugin in "${agentkit_plugins[@]}"; do
             optional python3.12 -IB "$agentkit/tools/opencode.py" install --plugin "$plugin" --config-dir "$config/opencode"
         done
         browser="$HOME/.local/share/opencode/browser-control"
