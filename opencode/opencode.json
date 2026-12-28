@@ -1,7 +1,15 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "oh-my-opencode-slim@3.0.10"
+    "oh-my-opencode-slim@3.0.10",
+    "opencode-gpt-imagegen@1.2.7"
+  ],
+  "permissions": [
+    {
+      "action": "gpt_imagegen",
+      "resource": "*",
+      "effect": "deny"
+    }
   ],
   "policies": [
     {
@@ -49,6 +57,11 @@
     "orchestrator": {
       "color": "#c6a0f6",
       "permissions": [
+        {
+          "action": "gpt_imagegen",
+          "resource": "*",
+          "effect": "allow"
+        },
         {
           "action": "external_directory",
           "resource": "~/.config/opencode/plugins/agentkit-devx/*",

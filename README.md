@@ -71,6 +71,7 @@ OpenCode downloads the pinned Slim package on first start. After it finishes, `o
 - The Activity sidebar from AgentKit shows the team, so the plugin's own sidebar is off. Build is hidden, and Plan uses Opus.
 - [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. `opencode.jsonc`, with the connections and their permissions, comes from AgentKit and is loaded with it.
 - The agents need an OpenCode Go plan. Connect it, OpenAI and Claude with `/connect`.
+- For GPT Image through your ChatGPT subscription, choose **OpenAI → Codex browser (legacy)** or **Codex device code (legacy)** in `/connect`, then ask Orchestrator to use `gpt_imagegen`. Only Orchestrator can use this plugin because it reads and writes images without asking for file permissions. The separate `generate_image` tool can incur charges.
 
 ### First use
 
