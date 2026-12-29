@@ -255,7 +255,7 @@
     },
     "gamedev": {
       "color": "#a6da95",
-      "mode": "all",
+      "mode": "subagent",
       "permissions": [
         {
           "action": "google_*",

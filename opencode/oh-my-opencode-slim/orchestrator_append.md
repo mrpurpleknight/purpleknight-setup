@@ -54,8 +54,8 @@ Always:
   - @fixer wrote it;
   - it changes behaviour and you could not run the tests that cover it.
   Otherwise skip the review. A user who asks for a review, or for none, decides.
-  Send the request and the diff scope, wait for the result, check each finding in
-  the source and fix the real ones. Say in the report whether it was reviewed.
+  Send the request and the diff scope. When the review arrives, check each finding
+  in the source and fix the real ones. Say in the report whether it was reviewed.
   A change that is only visual needs no @oracle review: looking at it is the check.
   @gamedev calls its own visual critic; send its code here only for the reasons above.
 - If Fixer or Designer fails the same task twice, take it over.
@@ -66,8 +66,12 @@ Always:
   of the exact scope; it takes the measures itself. Then give its findings and the
   scope to @oracle with one job: disprove each finding from the source. Report
   which findings held, which fell and why, and what was not measured.
-- Do not write progress messages between these steps, with one exception: when a child sends an
-  update during long work, pass it on in one line.
+- After delegating, do only independent work. If the next step needs a child's
+  result and it hasn't arrived, end your turn immediately with one short status
+  line, not the answer. Never wait silently, poll or guess the result. OpenCode
+  delivers the background result between turns. Resume the original request
+  when it arrives and give the user the answer once.
+- Otherwise skip progress messages, except to relay a child's update during long work in one line.
 - While a child works, never hold the chat in a call that waits: no page, video or process without
   a time limit of its own, 60 seconds at most. Start longer waits in the background and end the
   turn, so that the user can always reach you.
