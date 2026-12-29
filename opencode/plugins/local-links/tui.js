@@ -2,7 +2,7 @@ import { Plugin } from "@opencode/plugin/tui"
 import { execFile } from "node:child_process"
 import { realpath, stat } from "node:fs/promises"
 import { homedir } from "node:os"
-import { extname } from "node:path"
+import { extname, isAbsolute, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 
@@ -10,16 +10,37 @@ const run = promisify(execFile)
 const media = new Set([".mp4", ".mov", ".m4v", ".mp3", ".m4a", ".wav"])
 const preview = new Set([".png", ".jpeg", ".jpg", ".gif", ".webp", ".pdf", ".heic"])
 const unsafe = /[\p{Cc}\p{Cf}]/u
+const fileURL = /^file:\/\//i
+const otherTarget = /^(?:[a-z][a-z\d+.-]*:|\/\/|[#?])/i
 
-async function openLocal(ui, href) {
-  const url = new URL(href)
-  if (url.hostname || url.search || url.hash || unsafe.test(href)) throw new Error()
-  const path = fileURLToPath(url)
+async function localFile(href, directory) {
+  if (unsafe.test(href)) throw new Error()
   const home = (await realpath(homedir())) + "/"
-  if (!path.startsWith(home) || unsafe.test(path)) throw new Error()
-  const file = await realpath(path)
-  if (!file.startsWith(home) || unsafe.test(file) || !(await stat(file)).isFile()) throw new Error()
+  async function checked(path) {
+    if (!path.startsWith(home) || unsafe.test(path)) throw new Error()
+    const file = await realpath(path)
+    if (!file.startsWith(home) || unsafe.test(file) || !(await stat(file)).isFile()) throw new Error()
+    return file
+  }
 
+  if (fileURL.test(href)) {
+    const url = new URL(href)
+    if (url.hostname || url.search || url.hash) throw new Error()
+    return checked(fileURLToPath(url))
+  }
+  const base = isAbsolute(href) ? "/" : directory
+  if (!base || !isAbsolute(base)) throw new Error()
+  try {
+    return await checked(resolve(base, href))
+  } catch (error) {
+    // Markdown can contain either a literal filename or an escaped path.
+    if (error.code !== "ENOENT" || !href.includes("%")) throw error
+    return checked(resolve(base, decodeURIComponent(href)))
+  }
+}
+
+async function openLocal(ui, href, directory) {
+  const file = await localFile(href, directory)
   const ext = extname(file).toLowerCase()
   const app = media.has(ext) ? "QuickTime Player" : preview.has(ext) ? "Anteprima" : "Finder"
   const args = media.has(ext) ? ["-b", "com.apple.QuickTimePlayerX"]
@@ -34,7 +55,8 @@ async function openLocal(ui, href) {
 
 export default Plugin.define({
   id: "personal.local-links",
-  setup({ renderer, ui }) {
+  setup(context) {
+    const { renderer, ui } = context
     // OpenCode 2.6.7 has no link hook. Match its single-click check before dispatch.
     const send = renderer.sendMouseEvent
     if (process.platform !== "darwin" || typeof send !== "function" ||
@@ -45,8 +67,8 @@ export default Plugin.define({
         const selection = renderer.getSelection()
         if (selection?.isStart && selection.behavior === "cell") {
           const href = renderer.getLinkAt(event.x, event.y)
-          if (/^file:\/\//i.test(href)) {
-            void openLocal(ui, href).catch(() => ui.toast.show({
+          if (href && (fileURL.test(href) || !otherTarget.test(href))) {
+            void openLocal(ui, href, context.location?.directory).catch(() => ui.toast.show({
               variant: "error", message: "File non disponibile o fuori dalla cartella utente.",
             }))
             return
