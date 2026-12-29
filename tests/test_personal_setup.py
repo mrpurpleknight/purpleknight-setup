@@ -8,6 +8,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -178,6 +179,9 @@ class PersonalSetup(unittest.TestCase):
         shutil.copytree(cli.parent, opencode, dirs_exist_ok=True)
         state = home / ".local/state/opencode/latest/tui"
         shutil.move(opencode / "state", state)
+        images = home / ".local/share/purpleknight-setup/opencode-images.md"
+        images.parent.mkdir(parents=True)
+        shutil.move(opencode / "images.md", images)
         self.assertEqual([json.loads(p.read_text()) for p in state.iterdir()], [{"open": False}])
         tmux = home / ".tmux.conf"
         shutil.copyfile(REPO / "tmux/tmux.conf", tmux)
@@ -188,6 +192,7 @@ class PersonalSetup(unittest.TestCase):
         self.assertEqual(list(opencode.iterdir()), [local])
         self.assertFalse(tmux.exists())
         self.assertEqual(list(state.iterdir()), [])
+        self.assertFalse(images.exists())
 
     def test_opencode_restore_and_read_only_audit(self):
         config = self.root / "custom config"
@@ -205,6 +210,19 @@ class PersonalSetup(unittest.TestCase):
         '''], cwd=REPO, env=env, check=True)
         self.assertEqual(links.read_bytes(), (REPO / "opencode/plugins/local-links/tui.js").read_bytes())
         self.assertEqual((live / "opencode.json").read_bytes(), (REPO / "opencode/opencode.json").read_bytes())
+        settings = json.loads((live / "opencode.json").read_text())
+        artists = {"orchestrator", "designer", "gamedev", "build"}
+        for agent in artists | settings["agents"].keys() | {"new-agent"}:
+            rules = settings["permissions"] + settings["agents"].get(agent, {}).get("permissions", [])
+            for tool in ("gpt_imagegen", "generate_image"):
+                with self.subTest(agent=agent, tool=tool):
+                    effect = next((r["effect"] for r in reversed(rules)
+                                   if fnmatchcase(tool, r["action"]) and r["resource"] == "*"), None)
+                    self.assertEqual(effect, "allow" if tool == "gpt_imagegen" and agent in artists else "deny")
+        instructions = "~/.local/share/purpleknight-setup/opencode-images.md"
+        self.assertIn(instructions, settings.get("instructions", []))
+        self.assertEqual((self.root / instructions.removeprefix("~/")).read_bytes(),
+                         (REPO / "opencode/images.md").read_bytes())
 
         def audit(status):
             run = subprocess.run(["/bin/bash", "scripts/check-opencode.sh"], cwd=REPO,

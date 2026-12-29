@@ -4,7 +4,15 @@
     "oh-my-opencode-slim@3.0.10",
     "opencode-gpt-imagegen@1.2.7"
   ],
+  "instructions": [
+    "~/.local/share/purpleknight-setup/opencode-images.md"
+  ],
   "permissions": [
+    {
+      "action": "generate_image",
+      "resource": "*",
+      "effect": "deny"
+    },
     {
       "action": "gpt_imagegen",
       "resource": "*",
@@ -75,7 +83,14 @@
     },
     "build": {
       "color": "#a6da95",
-      "hidden": true
+      "hidden": true,
+      "permissions": [
+        {
+          "action": "gpt_imagegen",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ]
     },
     "explorer": {
       "color": "#8bd5ca",
@@ -130,6 +145,11 @@
     "designer": {
       "color": "#eed49f",
       "permissions": [
+        {
+          "action": "gpt_imagegen",
+          "resource": "*",
+          "effect": "allow"
+        },
         {
           "action": "google_*",
           "resource": "*",
@@ -248,9 +268,9 @@
           "effect": "ask"
         },
         {
-          "action": "generate_image",
+          "action": "gpt_imagegen",
           "resource": "*",
-          "effect": "ask"
+          "effect": "allow"
         },
         {
           "action": "generate_video",

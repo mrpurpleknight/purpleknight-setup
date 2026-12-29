@@ -10,6 +10,7 @@ opencode_files() {
     local state=${XDG_STATE_HOME:-$HOME/.local/state}/opencode/latest/tui
     file=plugin.opencode.sidebar.mcp.view.json
     "$action" "$repo/opencode/state/$file" "$state/$file"
+    "$action" "$repo/opencode/images.md" "$HOME/.local/share/purpleknight-setup/opencode-images.md"
     for file in cli.json opencode.json themes/catppuccin-macchiato.json \
         plugins/thinking-color/tui.ts plugins/default-effort/server.ts plugins/default-effort/tui.ts \
         plugins/effort-keys/tui.ts plugins/local-links/tui.js \
