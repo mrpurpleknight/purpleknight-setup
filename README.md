@@ -13,7 +13,7 @@ A reproducible macOS desktop environment built around tiling window management, 
 | [Neovim](https://neovim.io) / [LazyVim](https://www.lazyvim.org) | Catppuccin-themed editor running inside Kitty | Neovim 0.13.0 / LazyVim 16.0.3 |
 | [Codex](https://developers.openai.com/codex/) | Coding agent with Macchiato syntax | 0.177.1 |
 | [Claude Code](https://code.claude.com/) | Alternative agent with a shared custom Macchiato theme | 2.1.345 |
-| [OpenCode](https://opencode.ai) | Default agent in Agent of Empires with the Macchiato theme and built-in goals | 2.6.7 |
+| [OpenCode](https://opencode.ai) | Default agent in Agent of Empires with the Macchiato theme and built-in goals | 2.7.0 |
 | [IntelliJ IDEA](https://www.jetbrains.com/idea/) | Optional editor installed through JetBrains Toolbox | — |
 | [Logic Pro](https://www.apple.com/logic-pro/) | DAW (workspace **X**) — launched on demand, not at startup | — |
 | [Agent of Empires](https://github.com/agent-of-empires/agent-of-empires) | tmux-backed session manager for AI coding agents (`aoe`) — profile config only | 1.26.0 |
@@ -41,7 +41,7 @@ Run `./scripts/check-opencode.sh` before moving to another Mac. It compares Open
 
 The [shared file list](scripts/opencode.sh) controls installation, removal and the check. Keep personal client plugins here and private settings in AgentKit. Never copy the whole live directory: sign-ins, service credentials, caches and temporary files do not belong in Git. The check compares working copies, not published revisions. Save and publish the intended changes before restoring elsewhere.
 
-OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and four client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) asks before opening supported media or documents in your home folder and reveals other files in Finder. It uses an internal mouse handler tested on OpenCode 2.6.7; check a `file://` link again after upgrading.
+OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and four client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) asks before opening supported media or documents in your home folder and reveals other files in Finder. It uses an internal mouse handler tested on OpenCode 2.7.0; check a `file://` link again after upgrading.
 
 ### OpenCode effort
 
