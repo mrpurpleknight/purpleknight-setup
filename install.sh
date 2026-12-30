@@ -56,6 +56,7 @@ Ambiente personale per macOS
   2. AeroSpace, Ghostty, Kitty, OpenCode e tmux
   3. Neovim e plugin alle revisioni salvate nel repository
   4. Agent of Empires, Codex e Claude nel profilo personale
+     Plugin OpenCode per Agent of Empires: stato e risposte manuali (session.integration)
      Con il repository privato AgentKit: regole, skill, shell, OpenCode e plugin
   5. Comando ct e verifica finale
 
@@ -303,6 +304,7 @@ elif [[ ! -f "$profile/config.toml" ]]; then
 fi
 "$venv_python" "$repo/scripts/apply-agent-themes.py"
 aoe profile default purpleknight
+optional bash "$repo/scripts/aoe-opencode.sh" install
 if [[ -f "$agentkit/tools/setup.py" ]]; then
     optional python3.12 "$agentkit/tools/setup.py" --clients claude,codex --with statusline
 fi

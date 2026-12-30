@@ -182,6 +182,9 @@ class PersonalSetup(unittest.TestCase):
         images = home / ".local/share/purpleknight-setup/opencode-images.md"
         images.parent.mkdir(parents=True)
         shutil.move(opencode / "images.md", images)
+        # AoE may have been removed before uninstalling the rest of the desktop.
+        marker = images.parent / "aoe-opencode"
+        marker.write_text("gh:agent-of-empires/plugin-opencode@v0.1.1\n")
         self.assertEqual([json.loads(p.read_text()) for p in state.iterdir()], [{"open": False}])
         tmux = home / ".tmux.conf"
         shutil.copyfile(REPO / "tmux/tmux.conf", tmux)
@@ -193,6 +196,7 @@ class PersonalSetup(unittest.TestCase):
         self.assertFalse(tmux.exists())
         self.assertEqual(list(state.iterdir()), [])
         self.assertFalse(images.exists())
+        self.assertTrue(marker.exists())
 
     def test_opencode_restore_and_read_only_audit(self):
         config = self.root / "custom config"
@@ -209,6 +213,10 @@ class PersonalSetup(unittest.TestCase):
             opencode_files "$PWD" "$XDG_CONFIG_HOME" copy
         '''], cwd=REPO, env=env, check=True)
         self.assertEqual(links.read_bytes(), (REPO / "opencode/plugins/local-links/tui.js").read_bytes())
+        for name in ("tui.js", "upstream/index.ts", "upstream/forms.ts", "upstream/LICENSE"):
+            part = Path("plugins/aoe-status") / name
+            self.assertTrue((live / part).is_file(), part)
+            self.assertEqual((live / part).read_bytes(), (REPO / "opencode" / part).read_bytes())
         self.assertEqual((live / "opencode.json").read_bytes(), (REPO / "opencode/opencode.json").read_bytes())
         settings = json.loads((live / "opencode.json").read_text())
         artists = {"orchestrator", "designer", "gamedev", "build"}
@@ -258,6 +266,7 @@ class PersonalSetup(unittest.TestCase):
             'import sys\nsys.exit(sys.argv[3] == "statusline")\n')
         self.assertIn("statusline", audit(1))
         links.write_text("private-marker")
+        (live / "plugins/aoe-status/upstream/forms.ts").unlink()
         (live / "opencode.jsonc").write_text("private-marker")
         (live / "cli.json").unlink()
         extra = live / "plugins/new plugin/tui.ts"
@@ -269,7 +278,7 @@ class PersonalSetup(unittest.TestCase):
         (self.root / ".agents/skills/example/SKILL.md").write_text("private-marker")
         (self.root / ".local/share/opencode/browser-control/package.json").unlink()
         report = audit(1)
-        for path in ("local-links/tui.js", "opencode.jsonc", "cli.json", "new plugin", "new.md",
+        for path in ("local-links/tui.js", "aoe-status/upstream/forms.ts", "opencode.jsonc", "cli.json", "new plugin", "new.md",
                      "plugins/cache/tui.ts", "example/SKILL.md", "browser-control/package.json"):
             self.assertIn(path, report)
         self.assertNotIn("private-marker", report)

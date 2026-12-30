@@ -32,6 +32,9 @@ remove_matching "$repo_root/aerospace/aerospace.toml" "$HOME/.aerospace.toml"
 remove_matching "$repo_root/tmux/tmux.conf" "$HOME/.tmux.conf"
 # shellcheck source=scripts/opencode.sh
 source "$repo_root/scripts/opencode.sh"
+if ! bash "$repo_root/scripts/aoe-opencode.sh" uninstall; then
+    echo "AoE plugin not removed. Retry with: bash scripts/aoe-opencode.sh uninstall" >&2
+fi
 opencode_files "$repo_root" "$config_dir" remove_matching
 for item in ghostty/config kitty/kitty.conf; do
     remove_matching "$repo_root/$item" "$config_dir/$item"
@@ -75,6 +78,7 @@ fi
 rmdir "$config_dir/ghostty/themes" "$config_dir/kitty/themes" "$config_dir/ghostty" \
       "$config_dir/kitty" "$config_dir/opencode/themes" "$config_dir/opencode/plugins/thinking-color" \
       "$config_dir/opencode/plugins/default-effort" "$config_dir/opencode/plugins/effort-keys" \
+      "$config_dir/opencode/plugins/aoe-status/upstream" "$config_dir/opencode/plugins/aoe-status" \
       "$config_dir/opencode/plugins/local-links" "$config_dir/opencode/oh-my-opencode-slim" \
       "$config_dir/opencode/plugins" "$config_dir/opencode" "$setup_dir" 2>/dev/null || true
 

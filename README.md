@@ -41,7 +41,7 @@ Run `./scripts/check-opencode.sh` before moving to another Mac. It compares Open
 
 The [shared file list](scripts/opencode.sh) controls installation, removal and the check. Keep personal client plugins here and private settings in AgentKit. Never copy the whole live directory: sign-ins, service credentials, caches and temporary files do not belong in Git. The check compares working copies, not published revisions. Save and publish the intended changes before restoring elsewhere.
 
-OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and four client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) asks before opening supported media or documents in your home folder and reveals other files in Finder. It uses an internal mouse handler tested on OpenCode 2.7.0; check a `file://` link again after upgrading.
+OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and five client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) asks before opening supported media or documents in your home folder and reveals other files in Finder. It uses an internal mouse handler tested on OpenCode 2.7.0; check a `file://` link again after upgrading.
 
 ### OpenCode effort
 
@@ -186,6 +186,12 @@ Covers AeroSpace, Ghostty, LazyVim Navigate & Code, and LazyVim Debug/Test/Tools
 [Agent of Empires](https://github.com/agent-of-empires/agent-of-empires) (`aoe`) is a tmux-backed session manager for AI coding agents — install it with `brew install aoe`.
 
 The installer manages one personal profile, `purpleknight`, and its Catppuccin Macchiato theme. Local project paths, sessions and logins belong to the machine. The profile template lives in [agent-of-empires/profiles/purpleknight](agent-of-empires/profiles/purpleknight/config.toml).
+
+Select a terminal session in the AoE list and press `a` to see a pending OpenCode request. Press `a` again to allow once or `d` to deny. For a question, use the arrows, Space and Enter. `Esc` leaves it pending. Keep permanent grants, long or multiline commands, multiple resources and non-question forms in OpenCode. No decision is automatic. If a running AoE window still uses the old shortcuts, reopen the list, not the agent sessions.
+
+The full setup installs the [0.1.1 declaration](https://github.com/agent-of-empires/plugin-opencode/tree/v0.1.1) verified by AoE 1.30.0 (`session.integration`, machine-wide) without developer mode. The [terminal adapter](opencode/plugins/aoe-status/tui.js) reads the selected chat instead of listening to the shared OpenCode server. It uses the unmodified `index.ts` and `forms.ts` from [0.3.0](https://github.com/agent-of-empires/plugin-opencode/tree/c1491aa9f97d81fd622c2c8aeebba62289ef49f9/opencode-extension) under their [MIT license](opencode/plugins/aoe-status/upstream/LICENSE). Do not also install the server entrypoint. AoE stores status and pending prompts in its private per-session directory, not in this checkout.
+
+Run `bash scripts/aoe-opencode.sh check` to check the AoE side and `bun test tests/aoe_status.test.js` to exercise routing. The installer leaves an existing plugin alone; a disabled or different version requires manual review. Uninstall removes the matching AoE plugin only if this setup installed it. Without a fresh report (for example on the home screen) this AoE version may not show the actual state. Answer in OpenCode if the dialog is unavailable.
 
 Deliberate settings — everything else in the profile is an AoE default:
 

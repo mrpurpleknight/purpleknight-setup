@@ -12,6 +12,7 @@ opencode_files() {
     "$action" "$repo/opencode/state/$file" "$state/$file"
     "$action" "$repo/opencode/images.md" "$HOME/.local/share/purpleknight-setup/opencode-images.md"
     for file in cli.json opencode.json themes/catppuccin-macchiato.json \
+        plugins/aoe-status/upstream/{LICENSE,index.ts,forms.ts} plugins/aoe-status/tui.js \
         plugins/thinking-color/tui.ts plugins/default-effort/server.ts plugins/default-effort/tui.ts \
         plugins/effort-keys/tui.ts plugins/local-links/tui.js \
         oh-my-opencode-slim.json oh-my-opencode-slim/orchestrator_append.md \
