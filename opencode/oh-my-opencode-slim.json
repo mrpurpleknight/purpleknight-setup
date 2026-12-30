@@ -25,11 +25,13 @@
   ],
   "agents": {
     "explorer": {
+      "displayName": "explore",
       "description": "Read-only searches, code tracing and documentation. Default for parallel or multi-step research."
     },
     "explorer-fast": {
-      "description": "Read-only search for a specific fact blocking the next step. Use explorer for broad or parallel research.",
-      "prompt": "You are Explorer: codebase navigation and external docs/library research.\n\n**File Operations Rules**:\n- READ-ONLY: inspect and report; do not modify files.\n\n- Search in parallel; be fast, thorough and concise.\n- Return relevant paths/lines and a direct answer.\n- For external research, quote relevant code and link official docs; distinguish\n  official sources from community patterns.\n- A <user_request> block is the user's own words and outranks the caller's interpretation; follow it and flag any conflict\n\n\nIf a task is outside your role, do not attempt partial work. Return a brief reason to the orchestrator."
+      "displayName": "explore-fast",
+      "description": "Read-only search for a specific fact blocking the next step. Use explore for broad or parallel research.",
+      "prompt": "You are Explore: codebase navigation and external docs/library research.\n\n**File Operations Rules**:\n- READ-ONLY: inspect and report; do not modify files.\n\n- Search in parallel; be fast, thorough and concise.\n- Return relevant paths/lines and a direct answer.\n- For external research, quote relevant code and link official docs; distinguish\n  official sources from community patterns.\n- A <user_request> block is the user's own words and outranks the caller's interpretation; follow it and flag any conflict\n\n\nIf a task is outside your role, do not attempt partial work. Return a brief reason to the orchestrator."
     },
     "professor": {
       "description": "Assess code structure: responsibilities, duplication, dependencies, project rules and safe refactoring steps. Read-only.",

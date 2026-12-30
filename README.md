@@ -56,8 +56,8 @@ OpenCode downloads the pinned Slim package on first start. After it finishes, `o
 
 | Agent | Job |
 |---|---|
-| Explorer | Handles parallel searches, documentation and multi-step code tracing |
-| Explorer Fast | Finds a specific fact when the next step cannot proceed without it |
+| `explore` | Handles parallel searches, documentation and multi-step code tracing |
+| `explore-fast` | Finds a specific fact when the next step cannot proceed without it |
 | Fixer | Writes large, clear changes |
 | Designer | Designs and writes how pages and components look, then checks them in the browser |
 | [Gamedev](opencode/oh-my-opencode-slim/gamedev.md) | Owns how a game looks, moves, sounds and feels. Compares its work in the running game with what you approved before |
@@ -67,6 +67,7 @@ OpenCode downloads the pinned Slim package on first start. After it finishes, `o
 - [`oh-my-opencode-slim.json`](opencode/oh-my-opencode-slim.json) defines two teams. Prime (`prime`) is the default for new chats: Astra leads, designs and assesses structure; Sol implements large changes and reviews code. Fusion (`fusion`) adds Claude for visual work, reviews and structural analysis. Both use DeepSeek V4.1 Flash and Flash Fast for searches.
 - Use `/preset fusion` or `/preset prime` to switch the specialists in the current chat. Existing chats keep their saved team until you reapply a preset. `/preset` also lets you change the global default in the terminal. The current chat's own model is separate: change it with `/models`.
 - [`orchestrator_append.md`](opencode/oh-my-opencode-slim/orchestrator_append.md) decides what is handed over.
+- Delegate searches to `explore` and `explore-fast`. Slim registers these names through `displayName` and keeps `explorer` and `explorer-fast` hidden for saved teams. Keep the read-only rules on both names: OpenCode has its own built-in `explore` agent.
 - Orchestrator can load every skill. Fixer loads the DevX test skills and the Dart ones, Designer the browser and Dart ones, Gamedev `devx:game-look`, Professor loads `devx:code-measure`, Oracle keeps `simplify` from the plugin. `opencode.json` sets these permissions.
 - Use Orchestrator for everyday work. Press `⇧ Tab` to switch to Plan when you want to explore options without editing project files, then switch back to Orchestrator to make changes.
 - Orchestrator delegates game visuals, sound and mechanics to Gamedev. Gamedev keeps one taste sheet per game, with captures of what you approved, and adds to it after each remark. The sheets and the `devx:game-look` skill come from AgentKit.
