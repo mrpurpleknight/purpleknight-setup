@@ -52,33 +52,35 @@ OpenCode downloads the pinned Slim package on first start. After it finishes, `o
 
 ### OpenCode agent team
 
-[oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) 3.0.10 adds an Orchestrator, which leads, decides and writes most code, and six agents. The strongest model leads and writes the code, a second strong model reviews risky changes, and a fast model on the cheaper OpenCode Go plan searches:
+[oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim) 3.0.10 adds an Orchestrator, which leads, decides and writes most code, and seven specialists:
 
 | Agent | Job |
 |---|---|
-| Explorer | Finds code and traces behavior |
+| Explorer | Handles parallel searches, documentation and multi-step code tracing |
+| Explorer Fast | Finds a specific fact when the next step cannot proceed without it |
 | Fixer | Writes large, clear changes |
 | Designer | Designs and writes how pages and components look, then checks them in the browser |
 | [Gamedev](opencode/oh-my-opencode-slim/gamedev.md) | Owns how a game looks, moves, sounds and feels. Compares its work in the running game with what you approved before |
 | Oracle | Reviews finished changes that carry risk |
 | [Professor](opencode/oh-my-opencode-slim/professor.md) | Assesses structure and plans refactors, when you name it or before a large refactor |
 
-- [`oh-my-opencode-slim.json`](opencode/oh-my-opencode-slim.json) sets the models. `preset` selects the team for new chats, and `/preset` changes it: `mixed` (Astra leads, Opus does the visual work and the reviews, Sol writes the large changes), `gpt` (Astra and Sol) or `claude` (Opus and Fable). In all three a fast DeepSeek model from OpenCode Go searches the code, and is the last choice for every agent when a plan is used up. `/preset` leaves the model of the open chat as it is: change that one with `/models`.
+- [`oh-my-opencode-slim.json`](opencode/oh-my-opencode-slim.json) defines two teams. Prime (`prime`) is the default for new chats: Astra leads, designs and assesses structure; Sol implements large changes and reviews code. Fusion (`fusion`) adds Claude for visual work, reviews and structural analysis. Both use DeepSeek V4.1 Flash and Flash Fast for searches.
+- Use `/preset fusion` or `/preset prime` to switch the specialists in the current chat. Existing chats keep their saved team until you reapply a preset. `/preset` also lets you change the global default in the terminal. The current chat's own model is separate: change it with `/models`.
 - [`orchestrator_append.md`](opencode/oh-my-opencode-slim/orchestrator_append.md) decides what is handed over.
 - Orchestrator can load every skill. Fixer loads the DevX test skills and the Dart ones, Designer the browser and Dart ones, Gamedev `devx:game-look`, Professor loads `devx:code-measure`, Oracle keeps `simplify` from the plugin. `opencode.json` sets these permissions.
 - Use Orchestrator for everyday work. Press `⇧ Tab` to switch to Plan when you want to explore options without editing project files, then switch back to Orchestrator to make changes.
 - Orchestrator delegates game visuals, sound and mechanics to Gamedev. Gamedev keeps one taste sheet per game, with captures of what you approved, and adds to it after each remark. The sheets and the `devx:game-look` skill come from AgentKit.
 - Asking for a full analysis of the structure makes Professor measure and read the code, then Oracle tries to disprove its findings.
-- The Activity sidebar from AgentKit shows the team, so the plugin's own sidebar is off. Build is hidden, and Plan uses Opus.
+- The Activity sidebar from AgentKit shows the team, so the plugin's own sidebar is off. Build is hidden, and Plan uses Astra at `xhigh` in both teams.
 - [`opencode.json`](opencode/opencode.json) loads the plugin and turns off the AgentKit skills and agents that do the same jobs. `opencode.jsonc`, with the connections and their permissions, comes from AgentKit and is loaded with it.
-- The agents need an OpenCode Go plan. Connect it, OpenAI and Claude with `/connect`.
+- Connect OpenAI and OpenCode Go with `/connect`. Claude is optional and only needed for Fusion.
 - For GPT Image through your ChatGPT subscription, choose **OpenAI → Codex browser (legacy)** or **Codex device code (legacy)** in `/connect`. Orchestrator, Designer, Gamedev and Build [use `gpt_imagegen` by default](opencode/images.md). The plugin reads and writes images without the usual file prompts. OpenCode's separate `generate_image` tool is blocked even in automatic mode to avoid unexpected charges.
 
 ### First use
 
 1. Open AeroSpace and grant Accessibility access in **System Settings → Privacy & Security → Accessibility**. If you use multiple displays, turn off **Displays have separate Spaces** in **Desktop & Dock → Mission Control** and log out and back in.
 2. Open a new terminal for the personal agent environment. Sign into Codex, Claude Code and any editor integrations you use on this machine.
-3. In OpenCode, connect Claude, ChatGPT and OpenCode Go with `/connect`. Then sign in to the Google and Higgsfield servers.
+3. In OpenCode, connect ChatGPT and OpenCode Go with `/connect`. Add Claude only for Fusion. Then sign in to the Google and Higgsfield servers.
 4. Add the keys that the installer lists at the end. They live in the macOS Keychain, never in a file. To read one on the old Mac, run `security find-generic-password -a <account> -s <service> -w`.
 5. Install Google Chrome and run `browse install --agent none` to connect it.
 6. Press `⌥ V` to open Kitty with Neovim. On first launch, macOS may ask you to confirm with **Open**. Run `ct` in a shell for the shortcut reference.

@@ -99,7 +99,9 @@ Load the `devx:game-look` skill. It gives you readable motion sheets and side-by
 ## Get attacked before the owner does it
 When the work is new or was rejected before, send it to @oracle with the critic brief of
 the `devx:game-look` skill as soon as the first version runs in the game, before polish, tests
-and documents. Wait for its answer; never finish without it. If you cannot call it, give
+and documents. In the brief, ask the critic to read each distinct image once, reuse
+observations and report unreadable images instead of retrying them in a loop.
+Wait for its answer; never finish without it. If you cannot call it, give
 the caller the images and that brief.
 Check each point on the image. In the part you were asked to change, a point that a line of
 the sheet or the owner's own words back up is a defect, not an opinion: fix it before you report, even when it needs logic

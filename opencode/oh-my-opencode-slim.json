@@ -1,5 +1,5 @@
 {
-  "preset": "mixed",
+  "preset": "prime",
   "autoUpdate": false,
   "companion": {
     "enabled": false
@@ -24,6 +24,13 @@
     "reflect"
   ],
   "agents": {
+    "explorer": {
+      "description": "Read-only searches, code tracing and documentation. Default for parallel or multi-step research."
+    },
+    "explorer-fast": {
+      "description": "Read-only search for a specific fact blocking the next step. Use explorer for broad or parallel research.",
+      "prompt": "You are Explorer: codebase navigation and external docs/library research.\n\n**File Operations Rules**:\n- READ-ONLY: inspect and report; do not modify files.\n\n- Search in parallel; be fast, thorough and concise.\n- Return relevant paths/lines and a direct answer.\n- For external research, quote relevant code and link official docs; distinguish\n  official sources from community patterns.\n- A <user_request> block is the user's own words and outranks the caller's interpretation; follow it and flag any conflict\n\n\nIf a task is outside your role, do not attempt partial work. Return a brief reason to the orchestrator."
+    },
     "professor": {
       "description": "Assess code structure: responsibilities, duplication, dependencies, project rules and safe refactoring steps. Read-only.",
       "orchestratorPrompt": "@professor owns structural assessments and refactoring plans. Use it only when the user names it or asks about structure, or before a large refactor. Check its evidence before you report."
@@ -34,7 +41,7 @@
     }
   },
   "presets": {
-    "mixed": {
+    "fusion": {
       "orchestrator": {
         "model": [
           {
@@ -52,6 +59,18 @@
         ]
       },
       "explorer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "high"
+          },
+          {
+            "id": "claude-agent/claude-sonnet-5-6",
+            "variant": "high"
+          }
+        ]
+      },
+      "explorer-fast": {
         "model": [
           {
             "id": "opencode-go/deepseek-v4.1-flash-fast",
@@ -144,20 +163,28 @@
         ]
       }
     },
-    "gpt": {
+    "prime": {
       "orchestrator": {
         "model": [
           {
             "id": "openai/gpt-6.3-astra",
-            "variant": "xhigh"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash",
-            "variant": "max"
+            "variant": "high"
           }
         ]
       },
       "explorer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "high"
+          },
+          {
+            "id": "openai/gpt-6-luna-fast",
+            "variant": "high"
+          }
+        ]
+      },
+      "explorer-fast": {
         "model": [
           {
             "id": "opencode-go/deepseek-v4.1-flash-fast",
@@ -174,10 +201,6 @@
           {
             "id": "openai/gpt-6.2-sol",
             "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
           }
         ]
       },
@@ -186,10 +209,6 @@
           {
             "id": "openai/gpt-6.3-astra",
             "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
           }
         ]
       },
@@ -197,10 +216,6 @@
         "model": [
           {
             "id": "openai/gpt-6.3-astra",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
             "variant": "high"
           }
         ]
@@ -210,10 +225,6 @@
           {
             "id": "openai/gpt-6.2-sol",
             "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
           }
         ]
       },
@@ -221,104 +232,6 @@
         "model": [
           {
             "id": "openai/gpt-6.3-astra",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
-          }
-        ]
-      }
-    },
-    "claude": {
-      "orchestrator": {
-        "model": [
-          {
-            "id": "claude-agent/claude-opus-5-6",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash",
-            "variant": "max"
-          }
-        ]
-      },
-      "explorer": {
-        "model": [
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
-          },
-          {
-            "id": "claude-agent/claude-sonnet-5-6",
-            "variant": "high"
-          }
-        ]
-      },
-      "fixer": {
-        "model": [
-          {
-            "id": "claude-agent/claude-opus-5-6",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
-          }
-        ]
-      },
-      "designer": {
-        "model": [
-          {
-            "id": "claude-agent/claude-opus-5-6",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
-          }
-        ]
-      },
-      "gamedev": {
-        "model": [
-          {
-            "id": "claude-agent/claude-opus-5-6",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
-          }
-        ]
-      },
-      "oracle": {
-        "model": [
-          {
-            "id": "claude-agent/claude-fable-5-2",
-            "variant": "high"
-          },
-          {
-            "id": "claude-agent/claude-opus-5-6",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
-            "variant": "high"
-          }
-        ]
-      },
-      "professor": {
-        "model": [
-          {
-            "id": "claude-agent/claude-fable-5-2",
-            "variant": "high"
-          },
-          {
-            "id": "claude-agent/claude-opus-5-6",
-            "variant": "high"
-          },
-          {
-            "id": "opencode-go/deepseek-v4.1-flash-fast",
             "variant": "high"
           }
         ]
