@@ -41,7 +41,7 @@ Run `./scripts/check-opencode.sh` before moving to another Mac. It compares Open
 
 The [shared file list](scripts/opencode.sh) controls installation, removal and the check. Keep personal client plugins here and private settings in AgentKit. Never copy the whole live directory: sign-ins, service credentials, caches and temporary files do not belong in Git. The check compares working copies, not published revisions. Save and publish the intended changes before restoring elsewhere.
 
-OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and five client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) asks before opening supported media or documents in your home folder and reveals other files in Finder. It uses an internal mouse handler tested on OpenCode 2.7.0; check a `file://` link again after upgrading.
+OpenCode downloads the pinned Slim package on first start. After it finishes, `opencode plugin list` should show Slim, four AgentKit plugins and five client plugins. The [local links plugin](opencode/plugins/local-links/tui.js) accepts links in your home folder and on `/Volumes/P7`. After confirmation it opens supported media and documents in QuickTime Player or Preview, and reveals other files and `.app` bundles in Finder without launching them. It uses an internal mouse handler tested on OpenCode 2.7.0; check a `file://` link again after upgrading.
 
 ### OpenCode effort
 

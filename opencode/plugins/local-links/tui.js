@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 
 const run = promisify(execFile)
+const p7 = "/Volumes/P7/"
 const media = new Set([".mp4", ".mov", ".m4v", ".mp3", ".m4a", ".wav"])
 const preview = new Set([".png", ".jpeg", ".jpg", ".gif", ".webp", ".pdf", ".heic"])
 const unsafe = /[\p{Cc}\p{Cf}]/u
@@ -17,9 +18,12 @@ async function localFile(href, directory) {
   if (unsafe.test(href)) throw new Error()
   const home = (await realpath(homedir())) + "/"
   async function checked(path) {
-    if (!path.startsWith(home) || unsafe.test(path)) throw new Error()
+    const root = path.startsWith(p7) ? p7 : home
+    if (!path.startsWith(root) || unsafe.test(path)) throw new Error()
     const file = await realpath(path)
-    if (!file.startsWith(home) || unsafe.test(file) || !(await stat(file)).isFile()) throw new Error()
+    if (!file.startsWith(root) || unsafe.test(file)) throw new Error()
+    const info = await stat(file)
+    if (!info.isFile() && !(info.isDirectory() && extname(file).toLowerCase() === ".app")) throw new Error()
     return file
   }
 
@@ -50,7 +54,10 @@ async function openLocal(ui, href, directory) {
     message: `${app}\n${file}`,
     label: { confirm: app === "Finder" ? "Mostra nel Finder" : "Apri", cancel: "Annulla" },
   })
-  if (confirmed) await run("/usr/bin/open", [...args, file])
+  if (!confirmed) return
+  // A removable volume or link can change while the dialog is open.
+  if (await realpath(file) !== file) throw new Error()
+  await run("/usr/bin/open", [...args, file])
 }
 
 export default Plugin.define({
@@ -69,7 +76,7 @@ export default Plugin.define({
           const href = renderer.getLinkAt(event.x, event.y)
           if (href && (fileURL.test(href) || !otherTarget.test(href))) {
             void openLocal(ui, href, context.location?.directory).catch(() => ui.toast.show({
-              variant: "error", message: "File non disponibile o fuori dalla cartella utente.",
+              variant: "error", message: "Percorso non disponibile. Sono consentiti solo la cartella utente e P7.",
             }))
             return
           }
