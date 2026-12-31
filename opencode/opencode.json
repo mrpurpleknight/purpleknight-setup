@@ -230,6 +230,21 @@
           "effect": "deny"
         },
         {
+          "action": "browse_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "browse_settings",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "browse:browse",
+          "effect": "allow"
+        },
+        {
           "action": "playwright_*",
           "resource": "*",
           "effect": "allow"
@@ -364,6 +379,21 @@
         {
           "action": "peekaboo_list",
           "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "browse_*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "browse_settings",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "browse:browse",
           "effect": "allow"
         },
         {

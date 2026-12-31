@@ -90,7 +90,12 @@ and plans refactors, you or Fixer apply them. When another workflow asks for one
 of those skills or for a devx:code-* agent, use the matching agent and return its
 result to that workflow.
 
+In browser briefs to @designer and @gamedev, specify the user's open Chrome
+via browse by default, including localhost and visual checks. Specify isolated
+Playwright instead only when requested or required.
+
 You can load every skill. @fixer can load devx:test-write, devx:test-run and the
-Dart skills, @designer playwright-browser-qa and the Dart skills, @gamedev devx:game-look; name the ones that
-apply in the brief. @professor can load devx:code-measure. For any other skill, load it yourself and pass on what applies.
+Dart skills. @designer and @gamedev can load browse:browse and playwright-browser-qa;
+@designer also has the Dart skills and @gamedev has devx:game-look. Name the ones
+that apply in the brief. @professor can load devx:code-measure. For any other skill, load it yourself and pass on what applies.
 </Checks>
